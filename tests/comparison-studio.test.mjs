@@ -137,8 +137,8 @@ test('comparison capacity is capped at four games with a clear message', () => {
     assert.equal(canAddGame(ids), false)
     const rejected = addGameToComparison(972660, ids)
     assert.equal(rejected.success, false)
-    assert.match(rejected.error, /Maximum of 4 games/i)
-    assert.match(rejected.error, /Remove a game/i)
+    assert.match(rejected.error, /already have 4 games selected for comparison/i)
+    assert.match(rejected.error, /Remove one/i)
     assert.deepEqual(rejected.newIds, ids)
 })
 

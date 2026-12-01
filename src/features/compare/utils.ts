@@ -34,7 +34,7 @@ export const addGameToComparison = (
         return {
             success: false,
             newIds: selectedGameIds,
-            error: `Maximum of ${MAX_COMPARISON_GAMES} games reached. Remove a game to add another.`,
+            error: `You already have ${MAX_COMPARISON_GAMES} games selected for comparison. Remove one before adding another.`,
         }
     }
     return { success: true, newIds: [...selectedGameIds, gameId] }
