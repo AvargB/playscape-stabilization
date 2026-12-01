@@ -1195,16 +1195,11 @@ export default function Playscape({
                     <span>{compareIds.includes(g.id) ? "Comparing" : "Compare"}</span>
                 </button>
             </div>
-            <div className="game-info">
+            <div className="game-info game-info-checkout">
                 <div className="game-title">
                     <button onClick={() => openGame(g)}>{g.title}</button>
                     <span>${g.price.toFixed(2)}</span>
                 </div>
-                {ownedIds.includes(g.id) && (
-                    <span className="pill chk-owned-badge" data-owned-game={g.id}>
-                        In prototype library
-                    </span>
-                )}
                 <p>{g.genre}</p>
                 <div className="card-social-context">
                     {socialPeople
@@ -1227,19 +1222,11 @@ export default function Playscape({
                         ).length + " friends own this"}
                 </div>
                 <div className="game-meta">
-                    <div className="game-meta-group" role="group" aria-label="Player modes">
-                        {g.playerModes.map((mode) => (
-                            <span className="game-meta-chip" key={mode}>
-                                {mode}
-                            </span>
-                        ))}
+                    <div className="game-player-modes" role="group" aria-label="Player modes">
+                        {g.playerModes.join(" · ")}
                     </div>
-                    <div className="game-meta-group game-platforms" role="group" aria-label="Available platforms">
-                        {g.platforms.map((platform) => (
-                            <span className="game-meta-chip" key={platform}>
-                                {platform}
-                            </span>
-                        ))}
+                    <div className="game-platforms" role="group" aria-label="Available platforms">
+                        {g.platforms.join(" · ")}
                     </div>
                 </div>
                 <div className="why">
@@ -1989,29 +1976,6 @@ export default function Playscape({
   gap:7px;
   margin:10px 0 0;
 }
-.ps .game-meta-group{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  min-width:0;
-}
-.ps .game-meta-chip{
-  display:inline-flex;
-  align-items:center;
-  max-width:100%;
-  padding:2px 7px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.4;
-  white-space:normal;
-  overflow-wrap:anywhere;
-}
-.ps .game-platforms .game-meta-chip{
-  background:var(--surface);
-}
-
 /* The Web — Obsidian-style knowledge graph */
 .ps .webgraph-page {
   height:calc(100vh - 76px - 80px);
@@ -2483,6 +2447,24 @@ export default function Playscape({
     .ps .cart-button { width:30px; height:30px; }
     .ps .avatar { width:30px; height:30px; }
     .ps .mobile-menu { padding:2px; }
+  }
+  .ps .games { grid-auto-rows:1fr; }
+  .ps .game { display:flex; flex-direction:column; }
+  .ps .game-info { display:flex; flex:1; flex-direction:column; }
+  .ps .game-title { min-height:2.7em; align-items:flex-start; }
+  .ps .game-title button { min-height:2.7em; line-height:1.35; }
+  .ps .game-info>p { min-height:1.5em; margin-top:4px; }
+  .ps .game-info>.card-social-context { min-height:1.7em; margin-top:4px; }
+  .ps .game-info>.card-review-context { min-height:1.5em; line-height:1.5; }
+  .ps .game-info>.game-meta { min-height:2.5em; margin-top:6px; align-content:start; }
+  .ps .game-info>.why { min-height:1.6em; margin-top:4px; }
+  .ps .game-info-checkout>.why { margin-bottom:8px; }
+  .ps .game-platforms,
+  .ps .game-player-modes { font-size:10px; line-height:1.5; color:var(--muted); }
+  .ps .why { align-items:center; }
+  .ps .card-checkout { margin-top:auto; }
+  @media(max-width:520px) {
+    .ps .game-title { min-height:4.4em; }
   }
   `}</style>
                 <AppLayout

@@ -339,11 +339,6 @@ function Discover({
             <div className="game-info">
                 <div className="game-title">
                     <button onClick={() => openGame(g)}>{g.title}</button>
-                    {ownedSet.has(g.id) && (
-                        <span className="pill chk-owned-badge" data-owned-game={g.id}>
-                            In prototype library
-                        </span>
-                    )}
                     <span>${g.price.toFixed(2)}</span>
                 </div>
                 <p>{g.genre}</p>
@@ -381,19 +376,11 @@ function Discover({
                     </div>
                 )}
                 <div className="game-meta">
-                    <div className="game-meta-group" role="group" aria-label="Player modes">
-                        {g.playerModes.map((mode: string) => (
-                            <span className="game-meta-chip" key={mode}>
-                                {mode}
-                            </span>
-                        ))}
+                    <div className="game-player-modes" role="group" aria-label="Player modes">
+                        {g.playerModes.join(" · ")}
                     </div>
-                    <div className="game-meta-group game-platforms" role="group" aria-label="Available platforms">
-                        {g.platforms.map((platform: string) => (
-                            <span className="game-meta-chip" key={platform}>
-                                {platform}
-                            </span>
-                        ))}
+                    <div className="game-platforms" role="group" aria-label="Available platforms">
+                        {g.platforms.join(" · ")}
                     </div>
                 </div>
                 <div className="why">
