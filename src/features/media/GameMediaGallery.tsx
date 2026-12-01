@@ -169,6 +169,8 @@ export default function GameMediaGallery({ game }: GameMediaGalleryProps) {
         }
     }
 
+    if (!hasOptionalMedia) return null
+
     return (
         <section className="media-gallery" aria-label={`${game.title} media gallery`}>
             <div className="media-gallery-head">

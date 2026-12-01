@@ -397,15 +397,11 @@ test("product gallery renders screenshots as images with a larger view", () => {
     assert.doesNotMatch(markup, /<video/)
 })
 
-test("product gallery has a graceful no-footage state", () => {
+test("product gallery is omitted when cover artwork is the only media", () => {
     const markup = renderToStaticMarkup(
         React.createElement(GameMediaGallery, { game: noMediaGame }),
     )
-    assert.match(
-        markup,
-        /No trailers or screenshots are available yet\. Cover artwork is shown instead\./,
-    )
-    assert.match(markup, /media-thumb/)
+    assert.equal(markup, "")
 })
 
 test("gallery supports keyboard navigation, play/pause, and fullscreen", () => {
