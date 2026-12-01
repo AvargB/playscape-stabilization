@@ -43,9 +43,7 @@ export function Icon({ name, size = 18 }: { name: string; size?: number }) {
             </>
         ),
         snow: (
-            <>
-                <path d="M12 2v20M3 7l18 10M3 17 21 7M9 3l3 3 3-3M9 21l3-3 3 3" />
-            </>
+            <path d="M12 2v20M3 7l18 10M3 17 21 7" />
         ),
         close: <path d="m6 6 12 12M6 18 18 6" />,
         info: (
