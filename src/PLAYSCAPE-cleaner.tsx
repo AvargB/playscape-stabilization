@@ -1888,11 +1888,9 @@ export default function Playscape({
 .ps .finder-fields select{
   appearance:none;
   padding-right:32px;
-  background-image:
-    linear-gradient(45deg,transparent 50%,var(--muted) 50%),
-    linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;
-  background-size:4px 4px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23aeb8ca' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position:right 10px center;
+  background-size:16px 16px;
   background-repeat:no-repeat;
 }
 .ps .season-images{
