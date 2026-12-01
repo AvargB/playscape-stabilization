@@ -90,5 +90,7 @@ test('discovery exposes review filters and card-level review context', () => {
     assert.match(html, /card-review-context/)
     assert.match(html, /2 friend reviews/)
     assert.match(html, /8\.5\/10 community/)
+    assert.match(html, /Spring discovery/)
+    assert.doesNotMatch(html, /Easy to dip into|A world to get lost in/)
     assert.match(html, /aria-pressed="true"/)
 })

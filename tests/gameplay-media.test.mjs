@@ -216,9 +216,17 @@ test("friend recommendation artwork uses the same hover trailer preview", () => 
     const appSource = source("../src/PLAYSCAPE-cleaner.tsx")
     const mediaStyles = source("../src/features/media/media.css")
     assert.match(appSource, /<GameMediaPreview[\s\S]*?hostSelector="\.activity-art-wrap"/)
+    assert.match(
+        appSource,
+        /onClick=\{\(\) => c\.go\("Gaming Circles"\)\}[\s\S]*?Find a game for your circle/,
+    )
+    assert.doesNotMatch(appSource, /c\.go\("Gaming Circles", "afterhours"\)/)
     assert.match(mediaStyles, /\.ps \.activity-art-wrap \{/)
     assert.match(mediaStyles, /\.ps \.activity-card:hover \.game-media-preview-toggle/)
     assert.match(appSource, /view === "Discover" && <CommunityPreview \/>/)
+    const socialPreviewFoot =
+        appSource.match(/\.ps \.social-preview-foot\{([^}]*)\}/)?.[1] || ""
+    assert.doesNotMatch(socialPreviewFoot, /border-bottom/)
 })
 
 test("the shared preview keeps its default artwork host optional", () => {

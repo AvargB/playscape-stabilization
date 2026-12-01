@@ -95,6 +95,11 @@ test('footer stays in document flow and keeps the logo mathematically centered',
     assert.match(css, /\.ps \.app-content\{flex:1 0 auto;min-width:0\}/)
     assert.match(css, /\.ps \.global-footer-logo:hover \.brand-mark/)
     assert.match(css, /\.ps \.global-footer-logo:focus-visible \.brand-mark/)
+    assert.match(css, /\.ps \.brand:hover \.brand-mark/)
+    assert.match(css, /\.ps \.brand:focus-visible \.brand-mark/)
+    assert.match(css, /\.ps \.brand:hover \.brand-mark,[^}]*#fff/)
+    assert.match(css, /\.ps \.global-footer-logo:hover \.brand-mark/)
+    assert.match(css, /\.ps \.brand:hover \.brand-mark,[^}]*transform:translateY\(-3px\)!important/)
     assert.doesNotMatch(css, /\.ps\.web-view footer\s*\{[^}]*display:none/)
 })
 

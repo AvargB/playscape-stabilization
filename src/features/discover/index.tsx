@@ -401,11 +401,7 @@ function Discover({
                     <span>
                         {active && prefs.Mood
                             ? prefs.Mood + " pick"
-                            : g.season + " discovery"}{" "}
-                        ·{" "}
-                        {g.session === 15
-                            ? "Easy to dip into"
-                            : "A world to get lost in"}
+                            : g.season + " discovery"}
                     </span>
                 </div>
             </div>
