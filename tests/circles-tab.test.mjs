@@ -154,7 +154,7 @@ test('an individual circle renders its cover, sections, activity, games, and mem
     for (const tab of ['Overview', 'Shared wishlist', 'Group Finder', 'Discussions', 'Members']) {
         assert.ok(html.includes(tab), `missing ${tab} tab`)
     }
-    assert.match(html, /is plotting a colder kind of city/)
+    assert.match(html, /has been playing Frostpunk/)
     assert.match(html, /data-game="323190"/)
     assert.match(html, /Playing together/)
     assert.match(html, /<h2>Members<\/h2>/)
@@ -203,7 +203,7 @@ test('Group Finder respects the current circle size instead of implying absent p
         social: makeSocial({ initialCircleTab: 'Group Finder' }),
     })
 
-    assert.match(html, /<h2>Find a game for this circle<\/h2>/)
+    assert.match(html, /<h2>Find games for this circle<\/h2>/)
     assert.match(html, /0 group matches/)
     assert.doesNotMatch(html, /data-game="413150"/)
     assert.match(html, /No exact match in this sample collection/)

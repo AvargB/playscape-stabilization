@@ -52,7 +52,7 @@ test('one global footer is shared by every primary view', () => {
             html,
             /<button type="button" class="global-footer-logo" aria-label="Return to PLAYSCAPE home"/,
         )
-        assert.match(html, /class="global-footer-title">PLAYSCAPE<\/span>/)
+        assert.match(html, /class="global-footer-title brand">playscape<\/span>/)
     }
 })
 

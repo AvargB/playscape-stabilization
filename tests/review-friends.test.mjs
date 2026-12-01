@@ -84,5 +84,5 @@ test('game details put friends before the community breakdown', () => {
     assert.ok(friendIndex >= 0)
     assert.ok(communityIndex > friendIndex)
     assert.ok(formIndex >= 0)
-    assert.match(html, /Through your friends/)
+    assert.match(html, /Friend activity/)
 })

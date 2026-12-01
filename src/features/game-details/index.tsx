@@ -129,11 +129,10 @@ export default function GameDetails({
         const recs = activity.filter((a: any) => a.game === id)
         return (
             <section className="game-social">
-                <div className="kicker">Through your friends</div>
-                <h2>A little more confidence.</h2>
+                <div className="kicker">Friend activity</div>
+                <h2>Friends and this game</h2>
                 <p className="social-muted">
-                    {owners.length} friends own this · {wishers.length} friends have
-                    wishlisted it
+                    {owners.length} own it · {wishers.length} saved it
                 </p>
                 <div className="social-owner-row">
                     {owners.map((p) => (
@@ -295,16 +294,35 @@ export default function GameDetails({
                                 )}
                             </div>
                     )}
-                    <p>{detailGame.desc}</p>
-                    <div className="summary">
-                        <strong>Why you might love it</strong>
-                        <br />
-                        {detailGame.moods.split(" ").join(" · ")} experiences, with sessions you can enjoy {detailGame.session === 15 ? "in short bursts" : "at your own pace"}.
-                        <br />
-                        <br />
-                        Platforms: {detailGame.platform}
-                        <br />
-                        Sample base-game price: ${detailGame.price.toFixed(2)} USD. Checkout is simulated; no purchase is made in this prototype.
+                    <div className="detail-information">
+                        <section>
+                            <h3>Overview</h3>
+                            <p>{detailGame.desc}</p>
+                        </section>
+                        <section>
+                            <h3>Gameplay</h3>
+                            <p>
+                                {detailGame.genre}. {detailGame.difficulty} difficulty,
+                                with approximately {detailGame.sessionMinutes}-minute
+                                {detailGame.sessionMinutes === 15 ? " sessions" : " sample sessions"}.
+                            </p>
+                        </section>
+                        <section>
+                            <h3>Game modes</h3>
+                            <p>{detailGame.players}</p>
+                        </section>
+                        <section>
+                            <h3>Experience</h3>
+                            <p>{detailGame.moods.split(" ").join(" · ")}</p>
+                        </section>
+                        <section>
+                            <h3>Additional information</h3>
+                            <p>
+                                Platforms: {detailGame.platform}. Sample base-game price:
+                                {" "}${detailGame.price.toFixed(2)} USD. Checkout is
+                                simulated; no purchase is made in this prototype.
+                            </p>
+                        </section>
                     </div>
                     {isOwned && (
                         <p className="chk-owned-note" role="status">

@@ -61,16 +61,15 @@ export default function Browse({
                 <div className="eyebrow">
                     <Icon name="search" size={12} /> Game catalog
                 </div>
-                <h1>Discover games</h1>
+                <h1>Browse games</h1>
                 <p>
-                    Explore the catalog by genre, platform, or simply search for
-                    something that catches your eye.
+                    Search the catalog or filter by genre and platform.
                 </p>
             </section>
             <section className="finder browse-controls" aria-label="Browse catalog filters">
                 <div className="finder-head">
                     <h2>
-                        <Icon name="sliders" size={18} /> Browse the collection
+                        <Icon name="sliders" size={18} /> Filters
                     </h2>
                     <p>
                         {browseResults.length} {browseResults.length === 1 ? "game" : "games"} in this view

@@ -60,7 +60,7 @@ export default function ComparisonSummary({
         <section className="cmp-panel cmp-summary" aria-labelledby="cmp-summary-heading">
             <div className="cmp-panel-head">
                 <div>
-                    <div className="kicker">Purchase decision support</div>
+                    <div className="kicker">Summary</div>
                     <h2 id="cmp-summary-heading">What the comparison shows</h2>
                 </div>
                 <p className="cmp-muted">
@@ -68,8 +68,7 @@ export default function ComparisonSummary({
                 </p>
             </div>
             <p className="cmp-summary-intro">
-                No overall score is assigned. Use the facts below to decide what
-                matters to you.
+                Compare the details that matter to you.
             </p>
             <div className="cmp-summary-grid">
                 <div className="cmp-fact">
@@ -147,7 +146,7 @@ export default function ComparisonSummary({
                             ))}
                         </ul>
                     ) : (
-                        <p>No characteristics are shared by every selected game.</p>
+                        <p>No shared characteristics.</p>
                     )}
                 </div>
                 <div className="cmp-fact">
@@ -161,7 +160,7 @@ export default function ComparisonSummary({
                             ))}
                         </ul>
                     ) : (
-                        <p>No differing categories in this view.</p>
+                        <p>No differences in these categories.</p>
                     )}
                 </div>
                 <div className="cmp-fact">
@@ -170,7 +169,7 @@ export default function ComparisonSummary({
                 </div>
             </div>
             <div className="cmp-actions">
-                <h3>Actions for compared games</h3>
+                <h3>Game actions</h3>
                 <ul>
                     {games.map((game) => (
                         <li key={game.id}>

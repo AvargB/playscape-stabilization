@@ -403,9 +403,9 @@ test('15 comparison adds optional review facts and admits missing data', () => {
 
 test('16 comparison keeps friend reviews accessible without assigning a verdict', () => {
     const html = renderCompare()
-    assert.match(html, /Review facts are context, not a ranking verdict/)
-    assert.match(html, /assigns no overall score/)
-    assert.match(html, /Read direct\s+friend reviews in game details/)
+    assert.match(html, /Reviews are shown for context, not used to rank games/)
+    assert.match(html, /Games are not ranked/)
+    assert.match(html, /Read friend reviews in game details/)
     assert.match(html, /Community reviews/)
     assert.match(html, /Reviewer-supplied overall/)
 })

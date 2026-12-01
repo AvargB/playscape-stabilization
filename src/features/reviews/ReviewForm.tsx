@@ -50,7 +50,7 @@ export default function ReviewForm({
         return (
             <section className="rvw-panel" aria-labelledby={`rvw-heading-${gameId}`}>
                 <div className="kicker">Your review</div>
-                <h3 id={`rvw-heading-${gameId}`}>Reviews come from real players</h3>
+                <h3 id={`rvw-heading-${gameId}`}>Own or save this game to review it</h3>
                 <p className="social-muted">
                     {saved
                         ? "This game is on your list, but a review still needs to be authored."

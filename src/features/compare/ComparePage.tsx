@@ -108,14 +108,11 @@ export default function ComparePage({
     return (
         <section className="cmp-page" aria-labelledby="cmp-heading">
             <header className="cmp-intro">
-                <div className="eyebrow">
-                    <Icon name="sliders" size={12} /> Comparison studio
-                </div>
-                <h1 id="cmp-heading">Compare games, decide with clarity</h1>
+                <h1 id="cmp-heading">Compare</h1>
                 <p>
-                    Put up to {MAX_COMPARISON_GAMES} catalog games side by side.
-                    See what they share, where they differ, and which listed
-                    price is lowest — without a score telling you what to pick.
+                    Compare up to {MAX_COMPARISON_GAMES} games side by side.
+                    Check prices, platforms, reviews, and gameplay details.
+                    Games are not ranked.
                 </p>
             </header>
             <div className="cmp-toolbar">
@@ -183,22 +180,20 @@ export default function ComparePage({
             {selectedGames.length === 0 ? (
                 <section className="cmp-panel cmp-empty" aria-labelledby="cmp-empty-heading">
                     <Icon name="spark" size={26} />
-                    <h2 id="cmp-empty-heading">Your comparison workspace is empty</h2>
+                    <h2 id="cmp-empty-heading">No games selected</h2>
                     <p>
-                        Search for games above, or browse the catalog to find
-                        two or more worlds worth comparing.
+                        Add at least two games above, or browse the catalog.
                     </p>
                     <button type="button" className="primary" onClick={onBrowse}>
-                        Find games to compare <Icon name="arrow" size={14} />
+                        Browse games <Icon name="arrow" size={14} />
                     </button>
                 </section>
             ) : (
                 <>
                     {friendReviewedGames.length > 0 && (
                         <p className="cmp-notice rvw-compare-note" role="status">
-                            Review facts are context, not a ranking verdict. This
-                            studio still assigns no overall score. Read direct
-                            friend reviews in game details:{" "}
+                            Reviews are shown for context, not used to rank
+                            games. Read friend reviews in game details:{" "}
                             {friendReviewedGames.map((game, index) => (
                                 <React.Fragment key={game.id}>
                                     {index > 0 ? " · " : ""}

@@ -65,6 +65,7 @@ export const SOCIAL_STORAGE_KEY = "playscape-social-v1"
 export const LEGACY_SOCIAL_VERSION = 1
 export const SOCIAL_STORAGE_VERSION = 3
 export const APP_STORAGE_VERSION = 1
+export const WEB_GUIDE_STORAGE_KEY = "playscape-web-guide-v1"
 /** Backwards-compatible alias used by earlier callers. */
 export const STORAGE_VERSION = SOCIAL_STORAGE_VERSION
 
@@ -715,6 +716,21 @@ export function saveAppState(value: AppPreferences) {
     }
 }
 
+export function loadWebGuideSeen(): boolean {
+    const stored = readStorage(WEB_GUIDE_STORAGE_KEY)
+    return stored.available && stored.raw === "seen"
+}
+
+export function saveWebGuideSeen(): boolean {
+    try {
+        if (typeof window === "undefined") return false
+        window.localStorage.setItem(WEB_GUIDE_STORAGE_KEY, "seen")
+        return true
+    } catch {
+        return false
+    }
+}
+
 export function loadLegacyWishlist() {
     return loadAppState()
 }
@@ -924,7 +940,7 @@ export function useSocialState(
                 {
                     id,
                     name: trimmed,
-                    desc: "A new circle for your friends and your next discoveries.",
+                    desc: "A circle for friends to play and share recommendations.",
                     members: ["you"],
                     wishlist: [],
                     playing: [],
@@ -987,7 +1003,7 @@ export function useSocialState(
             sender: "you",
             recipient,
             game: gameId,
-            text: text.trim() || "I thought this could be your next favorite.",
+            text: text.trim() || "Thought you might like this.",
             createdAt: new Date().toISOString(),
         }
         update((prev) => ({

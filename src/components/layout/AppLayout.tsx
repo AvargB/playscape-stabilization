@@ -9,6 +9,7 @@ interface AppLayoutProps {
     currentView: string
     atmosphere: string
     wishlistCount: number
+    compareCount?: number
     cartCount?: number
     onOpenCart?: () => void
     menuOpen: boolean
@@ -24,6 +25,7 @@ export function AppLayout({
     currentView,
     atmosphere,
     wishlistCount,
+    compareCount,
     cartCount,
     onOpenCart,
     menuOpen,
@@ -40,6 +42,7 @@ export function AppLayout({
                 currentView={currentView}
                 atmosphere={atmosphere}
                 wishlistCount={wishlistCount}
+                compareCount={compareCount}
                 cartCount={cartCount}
                 onOpenCart={onOpenCart}
                 menuOpen={menuOpen}

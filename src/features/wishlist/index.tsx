@@ -148,8 +148,7 @@ export default function Wishlist({
                 <div className="kicker">Your library</div>
                 <h1>Wishlist </h1>
                 <p>
-                    Your shortlist is a personal catalog: a place to keep the games
-                    you want to revisit, compare, and share with your friends.
+                    Games you want to revisit, compare, or share.
                 </p>
                 <div className="social-heading-actions">
                     <button className="primary" onClick={() => changeView("Browse")}>
@@ -174,8 +173,7 @@ export default function Wishlist({
                         ) : (
                             <div className="empty">
                                 <p>
-                                    No saved games yet. Save a title with the heart
-                                    button to start your personal library.
+                                    No games saved yet. Use the heart button to add one.
                                 </p>
                                 <button
                                     className="primary"
@@ -194,8 +192,8 @@ export default function Wishlist({
                         <h2>{wishlistSummary.totalSaved} games</h2>
                         <div className="summary">
                             {wishlistSummary.totalSaved === 0
-                                ? "Your wishlist is empty. Start by saving games you want to revisit."
-                                : `You’ve saved ${wishlistSummary.totalSaved} games across your personal catalog.`}
+                                ? "Your wishlist is empty. Save games with the heart button."
+                                : `${wishlistSummary.totalSaved} games saved.`}
                         </div>
                     </div>
                     <div className="side-card">

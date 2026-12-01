@@ -360,8 +360,8 @@ test('invalid, missing, duplicate, and future comparison records are handled saf
 test('empty comparison state invites catalog discovery and exposes the count', () => {
     const html = renderPage({ selectedGameIds: [], saved: [] })
     assert.match(html, /games in comparison/)
-    assert.match(html, /Your comparison workspace is empty/)
-    assert.match(html, /Find games to compare/)
+    assert.match(html, /No games selected/)
+    assert.match(html, /Browse games/)
     assert.match(html, /0\/4/)
     assert.doesNotMatch(html, /class="cmp-table"/)
     assert.match(html, /Clear comparison/)
@@ -392,7 +392,7 @@ test('comparison UI is keyboard-accessible and responsive in static rendering an
 
     const navigation = readFileSync(path.join(srcRoot, 'components/navigation/MainNavigation.tsx'), 'utf8')
     assert.match(navigation, /"Compare"/)
-    assert.match(navigation, /aria-label="Store pages"/)
+    assert.match(navigation, /"Discover".*"Browse".*"Compare".*"Wishlist".*"Community".*"Gaming Circles".*"The Web"/s)
     const browse = readFileSync(path.join(srcRoot, 'features/browse/index.tsx'), 'utf8')
     assert.match(browse, /changeView\("Compare"\)/)
     assert.match(browse, /Compare games/)

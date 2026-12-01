@@ -74,6 +74,11 @@ const DEMO_CARD_DETAILS = {
     code: "000",
 } as const
 
+type ItemPurchaseSelection = {
+    purchaseType: PurchaseType
+    recipientId: string | null
+}
+
 /**
  * Compact prototype checkout: review, fake payment details, then receipt.
  * Payment choice and repeated price/total panels were removed; fake card
@@ -146,6 +151,15 @@ export default function CheckoutDialog({
     const [recipientId, setRecipientId] = React.useState<string | null>(
         restored?.recipientId ?? null,
     )
+    const [itemSelections, setItemSelections] = React.useState<
+        Record<number, ItemPurchaseSelection>
+    >(() => {
+        const selections: Record<number, ItemPurchaseSelection> = {}
+        checkoutGames.forEach((entry) => {
+            selections[entry.id] = { purchaseType: initialPurchaseType, recipientId: null }
+        })
+        return selections
+    })
     const [friendQuery, setFriendQuery] = React.useState("")
     const [giftMessage, setGiftMessage] = React.useState(restored?.giftMessage ?? "")
     const [fakeCardLabel, setFakeCardLabel] = React.useState<string>(DEMO_CARD_DETAILS.label)
@@ -183,13 +197,34 @@ export default function CheckoutDialog({
     }, [availableFriends, friendQuery])
     const recipient = availableFriends.find((person) => person.id === recipientId) ?? null
     const isGift = purchaseType === "gift"
+    const perGameOptions = cartMode && checkoutGames.length > 1
+    function selectionFor(gameId: number): ItemPurchaseSelection {
+        return perGameOptions
+            ? itemSelections[gameId] ?? {
+                  purchaseType: initialPurchaseType,
+                  recipientId: null,
+              }
+            : { purchaseType, recipientId }
+    }
+    const hasGift = perGameOptions
+        ? checkoutGames.some((entry) => selectionFor(entry.id).purchaseType === "gift")
+        : isGift
     const isGiftReceipt = completed.some((entry) => entry.type === "gift")
+    const hasPersonalReceipt = completed.some((entry) => entry.type === "personal")
+    const allCompletedAreGifts =
+        completed.length > 0 && completed.every((entry) => entry.type === "gift")
     const receiptRecipient = completed.find((entry) => entry.recipientId)
         ? availableFriends.find(
               (person) =>
                   person.id === completed.find((entry) => entry.recipientId)?.recipientId,
           ) ?? null
         : null
+    const receiptRecipientIds = Array.from(
+        new Set(completed.flatMap((entry) => (entry.recipientId ? [entry.recipientId] : []))),
+    )
+    const stalePersonalGames = staleOwnedGames.filter(
+        (entry) => selectionFor(entry.id).purchaseType === "personal",
+    )
 
     if (!checkoutGames.length) return null
 
@@ -215,6 +250,20 @@ export default function CheckoutDialog({
     }
 
     function validateSelection(): boolean {
+        if (perGameOptions) {
+            const missingRecipient = checkoutGames.find((entry) => {
+                const selection = selectionFor(entry.id)
+                return (
+                    selection.purchaseType === "gift" &&
+                    !isDirectFriend(selection.recipientId, friends ?? socialPeople)
+                )
+            })
+            if (missingRecipient) {
+                setErrors([`Choose a friend for ${missingRecipient.title}.`])
+                return false
+            }
+            return true
+        }
         if (isGift && !isDirectFriend(recipientId, friends ?? socialPeople)) {
             setErrors(["Choose one of your existing PLAYSCAPE friends before continuing."])
             return false
@@ -224,9 +273,11 @@ export default function CheckoutDialog({
 
     function validateReview(): boolean {
         if (!validateSelection()) return false
-        if (purchaseType === "personal" && staleOwnedGames.length) {
+        if (stalePersonalGames.length) {
             setErrors([
-                "This game is already in your prototype library. It was not purchased again.",
+                `${stalePersonalGames.map((entry) => entry.title).join(", ")} ${
+                    stalePersonalGames.length === 1 ? "is" : "are"
+                } already in your prototype library and cannot be purchased again.`,
             ])
             return false
         }
@@ -262,15 +313,45 @@ export default function CheckoutDialog({
     }
 
     function buildSessions(): CheckoutSession[] {
-        return checkoutGames.map((entry, index) => ({
-            id: checkoutGames.length === 1 ? sessionId : `${sessionId}-${entry.id}-${index}`,
-            gameId: entry.id,
-            edition: checkoutItems[index]?.edition ?? getGameEdition(entry),
-            purchaseType,
-            recipientId: isGift ? recipientId : null,
-            giftMessage: isGift ? giftMessage : "",
-            paymentMethod: "prototype",
+        return checkoutGames.map((entry, index) => {
+            const selection = selectionFor(entry.id)
+            const isItemGift = selection.purchaseType === "gift"
+            return {
+                id: checkoutGames.length === 1 ? sessionId : `${sessionId}-${entry.id}-${index}`,
+                gameId: entry.id,
+                edition: checkoutItems[index]?.edition ?? getGameEdition(entry),
+                purchaseType: selection.purchaseType,
+                recipientId: isItemGift ? selection.recipientId : null,
+                giftMessage: isItemGift ? giftMessage : "",
+                paymentMethod: "prototype",
+            }
+        })
+    }
+
+    function chooseItemType(gameId: number, next: PurchaseType) {
+        setItemSelections((current) => ({
+            ...current,
+            [gameId]: {
+                purchaseType: next,
+                recipientId:
+                    next === "gift" ? current[gameId]?.recipientId ?? null : null,
+            },
         }))
+        setErrors([])
+    }
+
+    function chooseItemRecipient(gameId: number, nextRecipientId: string) {
+        setItemSelections((current) => ({
+            ...current,
+            [gameId]: {
+                ...(current[gameId] ?? {
+                    purchaseType: initialPurchaseType,
+                    recipientId: null,
+                }),
+                recipientId: nextRecipientId || null,
+            },
+        }))
+        setErrors([])
     }
 
     function goToPayment() {
@@ -503,9 +584,13 @@ export default function CheckoutDialog({
                         <div className="kicker">PLAYSCAPE</div>
                         <h2>
                             {step === "complete"
-                                ? isGiftReceipt
-                                    ? "Gift Sent!"
-                                    : "Prototype checkout complete"
+                                ? allCompletedAreGifts
+                                    ? completed.length > 1
+                                        ? "Gifts Sent!"
+                                        : "Gift Sent!"
+                                    : isGiftReceipt
+                                        ? "Order complete"
+                                        : "Prototype checkout complete"
                                 : step === "payment"
                                     ? "Fake payment details"
                                     : cartMode
@@ -528,13 +613,12 @@ export default function CheckoutDialog({
                     {CHECKOUT_DISCLAIMER}
                 </p>
                 {step !== "complete" &&
-                    purchaseType === "personal" &&
-                    staleOwnedGames.length > 0 && (
+                    stalePersonalGames.length > 0 && (
                         <p className="chk-stale-cart" role="status">
-                            {staleOwnedGames
+                            {stalePersonalGames
                                 .map((entry) => entry.title)
                                 .join(", ")}{" "}
-                            {staleOwnedGames.length === 1 ? "is" : "are"} already in your prototype library and cannot be purchased again.
+                            {stalePersonalGames.length === 1 ? "is" : "are"} already in your prototype library and cannot be purchased again.
                         </p>
                     )}
                 {checkoutSteps()}
@@ -548,16 +632,19 @@ export default function CheckoutDialog({
                             </blockquote>
                         )}
                         <div className="chk-footer">
-                            {isGiftReceipt && receiptRecipient && onViewProfile && (
-                                <button
-                                    className="web-secondary"
-                                    type="button"
-                                    onClick={() => onViewProfile(receiptRecipient.id)}
-                                >
-                                    View recipient’s profile
-                                </button>
-                            )}
-                            {!isGiftReceipt && onViewLibrary && (
+                            {isGiftReceipt &&
+                                receiptRecipientIds.length === 1 &&
+                                receiptRecipient &&
+                                onViewProfile && (
+                                    <button
+                                        className="web-secondary"
+                                        type="button"
+                                        onClick={() => onViewProfile(receiptRecipient.id)}
+                                    >
+                                        View recipient’s profile
+                                    </button>
+                                )}
+                            {hasPersonalReceipt && onViewLibrary && (
                                 <button
                                     className="web-secondary"
                                     type="button"
@@ -695,7 +782,9 @@ export default function CheckoutDialog({
                             >
                                 {submitting
                                     ? "Saving prototype record…"
-                                    : isGift
+                                    : perGameOptions
+                                        ? "Complete prototype order"
+                                        : isGift
                                         ? checkoutGames.length > 1
                                             ? "Send prototype gifts"
                                             : "Send prototype gift"
@@ -742,96 +831,224 @@ export default function CheckoutDialog({
                             >
                                 <div className="chk-card-label" id="chk-choice-label">
                                     <span className="chk-index">02</span>
-                                    Choose an option
+                                    {perGameOptions ? "Who gets each game?" : "Choose an option"}
                                 </div>
-                                <div
-                                    className="chk-choice-row"
-                                    role="group"
-                                    aria-label="Purchase type"
-                                >
-                                    {PURCHASE_TYPES.map((option) => (
-                                        <button
-                                            type="button"
-                                            key={option.id}
-                                            className={
-                                                "chk-choice-button" +
-                                                (purchaseType === option.id ? " selected" : "")
-                                            }
-                                            aria-pressed={purchaseType === option.id}
-                                            onClick={() => chooseType(option.id)}
-                                        >
-                                            {option.label}
-                                        </button>
-                                    ))}
-                                </div>
-
-                                {isGift && (
-                                    <div className="chk-gift-fields">
-                                        <h3 className="chk-gift-heading">Choose a friend</h3>
-                                        <label className="chk-label">
-                                            Search your friends
-                                            <input
-                                                type="search"
-                                                value={friendQuery}
-                                                onChange={(event) => setFriendQuery(event.target.value)}
-                                                placeholder="Name or username"
-                                                aria-label="Search friends"
-                                            />
-                                        </label>
+                                {perGameOptions ? (
+                                    <>
+                                        <p className="chk-muted">
+                                            Choose who gets each game. One message will be used for all gifts.
+                                        </p>
+                                        <div className="chk-cart-assignments">
+                                            {checkoutGames.map((entry) => {
+                                                const selection = selectionFor(entry.id)
+                                                return (
+                                                    <section
+                                                        className="chk-cart-assignment"
+                                                        key={entry.id}
+                                                    >
+                                                        <strong>{entry.title}</strong>
+                                                        <div
+                                                            className="chk-choice-row"
+                                                            role="group"
+                                                            aria-label={`Who gets ${entry.title}?`}
+                                                        >
+                                                            <button
+                                                                type="button"
+                                                                className={
+                                                                    "chk-choice-button" +
+                                                                    (selection.purchaseType === "personal"
+                                                                        ? " selected"
+                                                                        : "")
+                                                                }
+                                                                aria-pressed={
+                                                                    selection.purchaseType === "personal"
+                                                                }
+                                                                onClick={() =>
+                                                                    chooseItemType(entry.id, "personal")
+                                                                }
+                                                            >
+                                                                For me
+                                                            </button>
+                                                            <button
+                                                                type="button"
+                                                                className={
+                                                                    "chk-choice-button" +
+                                                                    (selection.purchaseType === "gift"
+                                                                        ? " selected"
+                                                                        : "")
+                                                                }
+                                                                aria-pressed={
+                                                                    selection.purchaseType === "gift"
+                                                                }
+                                                                onClick={() =>
+                                                                    chooseItemType(entry.id, "gift")
+                                                                }
+                                                            >
+                                                                Gift
+                                                            </button>
+                                                        </div>
+                                                        {selection.purchaseType === "gift" && (
+                                                            <label className="chk-label">
+                                                                Gift to
+                                                                <select
+                                                                    value={selection.recipientId ?? ""}
+                                                                    aria-label={`Choose a friend for ${entry.title}`}
+                                                                    onChange={(event) =>
+                                                                        chooseItemRecipient(
+                                                                            entry.id,
+                                                                            event.target.value,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <option value="">
+                                                                        Choose a friend
+                                                                    </option>
+                                                                    {availableFriends.map((person) => (
+                                                                        <option
+                                                                            key={person.id}
+                                                                            value={person.id}
+                                                                        >
+                                                                            {person.name} · {person.handle}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                            </label>
+                                                        )}
+                                                    </section>
+                                                )
+                                            })}
+                                        </div>
+                                        {hasGift && (
+                                            <div className="chk-gift-fields">
+                                                <label className="chk-label">
+                                                    Message for each gift
+                                                    <textarea
+                                                        value={giftMessage}
+                                                        onChange={(event) =>
+                                                            setGiftMessage(event.target.value)
+                                                        }
+                                                        maxLength={500}
+                                                        rows={3}
+                                                        placeholder="A note for a friend…"
+                                                        aria-label="Gift message for each gift"
+                                                    />
+                                                </label>
+                                                <p className="chk-muted">
+                                                    {giftMessage.length}/500 characters
+                                                </p>
+                                                <p className="chk-gift-status" role="status">
+                                                    Each gift goes to the friend selected for that game. Gifts are immediate in this prototype; no email or delivery is sent.
+                                                </p>
+                                            </div>
+                                        )}
+                                    </>
+                                ) : (
+                                    <>
                                         <div
-                                            className="chk-friend-list"
-                                            role="listbox"
-                                            aria-label="Existing PLAYSCAPE friends"
+                                            className="chk-choice-row"
+                                            role="group"
+                                            aria-label="Purchase type"
                                         >
-                                            {filteredFriends.map((person) => (
+                                            {PURCHASE_TYPES.map((option) => (
                                                 <button
                                                     type="button"
-                                                    role="option"
-                                                    aria-selected={recipientId === person.id}
+                                                    key={option.id}
                                                     className={
-                                                        "chk-friend" +
-                                                        (recipientId === person.id ? " selected" : "")
+                                                        "chk-choice-button" +
+                                                        (purchaseType === option.id ? " selected" : "")
                                                     }
-                                                    key={person.id}
-                                                    onClick={() => {
-                                                        setRecipientId(person.id)
-                                                        setErrors([])
-                                                    }}
+                                                    aria-pressed={purchaseType === option.id}
+                                                    onClick={() => chooseType(option.id)}
                                                 >
-                                                    <AvatarView id={person.id} size={36} />
-                                                    <span>
-                                                        <strong>{person.name}</strong>
-                                                        <small>{person.handle}</small>
-                                                    </span>
-                                                    {recipientId === person.id && (
-                                                        <Icon name="check" size={14} />
-                                                    )}
+                                                    {option.label}
                                                 </button>
                                             ))}
-                                            {!filteredFriends.length && (
-                                                <p className="chk-muted">No friends match that search.</p>
-                                            )}
                                         </div>
-                                        <label className="chk-label">
-                                            Gift message
-                                            <textarea
-                                                value={giftMessage}
-                                                onChange={(event) => setGiftMessage(event.target.value)}
-                                                maxLength={500}
-                                                rows={3}
-                                                placeholder="A note for a friend…"
-                                                aria-label="Gift message"
-                                            />
-                                        </label>
-                                        <p className="chk-muted">
-                                            {giftMessage.length}/500 characters
-                                        </p>
-                                        <p className="chk-gift-status" role="status">
-                                            {recipient
-                                                ? `To ${recipient.name} · Immediate, prototype only. No email or delivery. Their local library updates right away.`
-                                                : "Choose a friend · Immediate, prototype only. No email or delivery. Their local library updates right away."}
-                                        </p>
-                                    </div>
+
+                                        {isGift && (
+                                            <div className="chk-gift-fields">
+                                                <h3 className="chk-gift-heading">
+                                                    Choose a friend
+                                                </h3>
+                                                <label className="chk-label">
+                                                    Search your friends
+                                                    <input
+                                                        type="search"
+                                                        value={friendQuery}
+                                                        onChange={(event) =>
+                                                            setFriendQuery(event.target.value)
+                                                        }
+                                                        placeholder="Name or username"
+                                                        aria-label="Search friends"
+                                                    />
+                                                </label>
+                                                <div
+                                                    className="chk-friend-list"
+                                                    role="listbox"
+                                                    aria-label="Existing PLAYSCAPE friends"
+                                                >
+                                                    {filteredFriends.map((person) => (
+                                                        <button
+                                                            type="button"
+                                                            role="option"
+                                                            aria-selected={
+                                                                recipientId === person.id
+                                                            }
+                                                            className={
+                                                                "chk-friend" +
+                                                                (recipientId === person.id
+                                                                    ? " selected"
+                                                                    : "")
+                                                            }
+                                                            key={person.id}
+                                                            onClick={() => {
+                                                                setRecipientId(person.id)
+                                                                setErrors([])
+                                                            }}
+                                                        >
+                                                            <AvatarView
+                                                                id={person.id}
+                                                                size={36}
+                                                            />
+                                                            <span>
+                                                                <strong>{person.name}</strong>
+                                                                <small>{person.handle}</small>
+                                                            </span>
+                                                            {recipientId === person.id && (
+                                                                <Icon name="check" size={14} />
+                                                            )}
+                                                        </button>
+                                                    ))}
+                                                    {!filteredFriends.length && (
+                                                        <p className="chk-muted">
+                                                            No friends match that search.
+                                                        </p>
+                                                    )}
+                                                </div>
+                                                <label className="chk-label">
+                                                    Gift message
+                                                    <textarea
+                                                        value={giftMessage}
+                                                        onChange={(event) =>
+                                                            setGiftMessage(event.target.value)
+                                                        }
+                                                        maxLength={500}
+                                                        rows={3}
+                                                        placeholder="A note for a friend…"
+                                                        aria-label="Gift message"
+                                                    />
+                                                </label>
+                                                <p className="chk-muted">
+                                                    {giftMessage.length}/500 characters
+                                                </p>
+                                                <p className="chk-gift-status" role="status">
+                                                    {recipient
+                                                        ? `To ${recipient.name} · Immediate, prototype only. No email or delivery. Their local library updates right away.`
+                                                        : "Choose a friend · Immediate, prototype only. No email or delivery. Their local library updates right away."}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </>
                                 )}
                             </section>
                         </div>

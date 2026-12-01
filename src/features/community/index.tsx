@@ -48,7 +48,7 @@ export default function Community({
         <main className="social-page">
             <header className="social-heading">
                 <h1>Community</h1>
-                <p>Activity and recommendations from your friends.</p>
+                <p>See what your friends are playing and recommending.</p>
                 <div className="social-heading-actions">
                     <button
                         className="primary"
@@ -114,8 +114,8 @@ export default function Community({
                 </div>
                 <aside className="community-sidebar">
                     <div className="side-card">
-                        <div className="kicker">A good place to belong</div>
-                        <h2>Your Gaming Circles</h2>
+                        <div className="kicker">Gaming circles</div>
+                        <h2>Your circles</h2>
                         {state.circles.map((circle: any) => (
                             <button
                                 className="circle-mini"

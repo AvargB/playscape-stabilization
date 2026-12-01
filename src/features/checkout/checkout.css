@@ -383,6 +383,49 @@
 .ps .cart-button:hover { border-color: var(--accent); color: var(--accent); }
 .ps .cart-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+.ps .compare-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: #ffffff08;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .18s, border-color .18s, background .18s;
+}
+
+.ps .compare-shortcut:hover,
+.ps .compare-shortcut[aria-current="page"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.ps .compare-shortcut:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ps .compare-shortcut-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .ps .cart-count {
   position: absolute;
   top: -6px;
@@ -477,6 +520,16 @@
   .ps .chk-item { grid-template-columns: 60px minmax(0, 1fr) auto; }
   .ps .chk-item img { width: 60px; }
   .ps .cart-button { width: 31px; height: 31px; }
+}
+
+@media (max-width: 520px) {
+  .ps .compare-shortcut {
+    gap: 5px;
+    min-height: 31px;
+    padding: 0 6px;
+  }
+  .ps .compare-shortcut-label { display: none; }
+  .ps .compare-shortcut-count { min-width: 31px; padding: 4px; font-size: 9px; }
 }
 
 /* Larger, clearer checkout hierarchy. Later rules intentionally win. */
@@ -579,15 +632,42 @@
 }
 .ps .chk-choice-button.selected { box-shadow: inset 0 0 0 1px var(--accent); }
 
+.ps .chk-cart-assignments {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ps .chk-cart-assignment {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.ps .chk-cart-assignment > strong { font-size: 13px; line-height: 1.35; }
+.ps .chk-cart-assignment .chk-choice-row { gap: 8px; }
+.ps .chk-cart-assignment .chk-choice-button {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.ps .chk-cart-assignment .chk-label { margin-bottom: 0; }
+
 .ps .chk-gift-fields { margin-top: 20px; gap: 16px; }
 .ps .chk-label { font-size: 13px; }
 .ps .chk-label input,
-.ps .chk-label textarea {
+.ps .chk-label textarea,
+.ps .chk-label select {
   margin-top: 10px;
   padding: 14px 15px;
+  border: 1px solid var(--line);
   border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
   font-size: 14px;
 }
+.ps .chk-label select { width: 100%; }
 .ps .chk-friend-list {
   gap: 12px;
   max-height: 280px;
@@ -716,6 +796,134 @@
 }
 .ps .webgraph-link:hover { border-color: var(--accent); color: var(--accent); }
 .ps .webgraph-link span { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+
+.ps .detail-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.ps .detail-information section {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.ps .detail-information section:first-child,
+.ps .detail-information section:last-child {
+  grid-column: 1 / -1;
+}
+.ps .detail-information h3 {
+  margin: 0 0 7px;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ps .detail-information p {
+  margin: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ps .webgraph-guide {
+  position: absolute;
+  left: 18px;
+  top: 70px;
+  z-index: 8;
+  width: min(390px, calc(100% - 36px));
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: 0 18px 48px #0008;
+  backdrop-filter: blur(12px);
+}
+.ps .webgraph-guide-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ps .webgraph-guide-heading h2 {
+  margin: 5px 0 0;
+  font-size: 18px;
+}
+.ps .webgraph-guide-grid {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+.ps .webgraph-guide-grid p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.ps .webgraph-guide-grid strong { color: var(--text); }
+.ps .webgraph-guide-node {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9d3e2;
+}
+.ps .webgraph-guide-node.person { box-shadow: 0 0 0 4px #c9d3e225; }
+.ps .webgraph-guide-node.game {
+  width: 6px;
+  height: 6px;
+  border: 2px solid #c9d3e2;
+  background: transparent;
+}
+.ps .webgraph-guide-line {
+  flex: 0 0 18px;
+  height: 2px;
+  background: #a99bcb;
+}
+.ps .webgraph-guide-tip {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.ps .webgraph-help {
+  position: absolute;
+  right: 18px;
+  top: 65px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+}
+.ps .webgraph-help:hover,
+.ps .webgraph-help:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .ps .navlinks { gap: 12px; }
+  .ps .navlinks button { font-size: 11px; }
+}
+@media (max-width: 800px) {
+  .ps .detail-information { grid-template-columns: 1fr; }
+  .ps .detail-information section,
+  .ps .detail-information section:first-child,
+  .ps .detail-information section:last-child { grid-column: 1; }
+  .ps .webgraph-guide { top: 112px; }
+  .ps .webgraph-help { top: 112px; }
+}
 
 .ps .gift-library small { display: block; padding: 0 8px 8px; color: var(--accent); font-size: 9px; }
 

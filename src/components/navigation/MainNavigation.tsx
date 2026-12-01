@@ -5,21 +5,28 @@ import {
     type NavigationDestination,
 } from "./NavigationItem"
 import { socialPeople } from "../../socialData"
+import { MAX_COMPARISON_GAMES } from "../../features/compare/types"
 
 const currentProfile = socialPeople.find((person) => person.id === "you")
 
 export const PRIMARY_NAVIGATION: NavigationDestination[] = [
     "Discover",
     "Browse",
+    "Compare",
     "Wishlist",
     "Community",
+    "Gaming Circles",
+    "The Web",
 ]
 
 export const MOBILE_NAVIGATION: NavigationDestination[] = [
     "Discover",
     "Browse",
+    "Compare",
     "Wishlist",
     "Community",
+    "Gaming Circles",
+    "The Web",
 ]
 
 export const COMMUNITY_NAVIGATION: NavigationDestination[] = [
@@ -33,13 +40,11 @@ export const STORE_NAVIGATION: NavigationDestination[] = [
     "Compare",
 ]
 
-const COMMUNITY_VIEWS = ["Community", "The Web", "Gaming Circles"]
-const STORE_VIEWS = ["Browse", "Compare"]
-
 interface MainNavigationProps {
     currentView: string
     atmosphere: string
     wishlistCount: number
+    compareCount?: number
     cartCount?: number
     onOpenCart?: () => void
     menuOpen: boolean
@@ -54,6 +59,7 @@ export function MainNavigation({
     currentView,
     atmosphere,
     wishlistCount,
+    compareCount = 0,
     cartCount = 0,
     onOpenCart,
     menuOpen,
@@ -65,8 +71,11 @@ export function MainNavigation({
 }: MainNavigationProps) {
     const isPrimaryCurrent = (destination: NavigationDestination) =>
         destination === currentView ||
-        (destination === "Community" && COMMUNITY_VIEWS.includes(currentView)) ||
-        (destination === "Browse" && STORE_VIEWS.includes(currentView))
+        (destination === "Community" &&
+            ["Community", "Gaming Circles", "The Web"].includes(currentView)) ||
+        (destination === "Gaming Circles" && currentView === "Gaming Circles") ||
+        (destination === "The Web" && currentView === "The Web") ||
+        (destination === "Browse" && ["Browse", "Compare"].includes(currentView))
 
     return (
         <>
@@ -89,7 +98,13 @@ export function MainNavigation({
                             key={destination}
                             destination={destination}
                             active={isPrimaryCurrent(destination)}
-                            badgeCount={destination === "Wishlist" ? wishlistCount : undefined}
+                            badgeCount={
+                                destination === "Wishlist"
+                                    ? wishlistCount
+                                    : destination === "Compare"
+                                        ? compareCount
+                                        : undefined
+                            }
                             onNavigate={onNavigate}
                         />
                     ))}
@@ -126,6 +141,19 @@ export function MainNavigation({
                             }}
                         />
                     </label>
+                    <button
+                        type="button"
+                        className="compare-shortcut"
+                        aria-label={`Open compare studio, ${compareCount} of ${MAX_COMPARISON_GAMES} games selected`}
+                        aria-current={currentView === "Compare" ? "page" : undefined}
+                        onClick={() => onNavigate("Compare")}
+                    >
+                        <Icon name="sliders" size={16} />
+                        <span className="compare-shortcut-label">Compare</span>
+                        <span className="compare-shortcut-count" aria-hidden="true">
+                            {compareCount}/{MAX_COMPARISON_GAMES}
+                        </span>
+                    </button>
                     {onOpenCart && (
                         <button
                             type="button"
@@ -168,30 +196,14 @@ export function MainNavigation({
                         <NavigationItem
                             key={destination}
                             destination={destination}
-                            onNavigate={onNavigate}
-                        />
-                    ))}
-                </nav>
-            )}
-            {COMMUNITY_VIEWS.includes(currentView) && (
-                <nav className="social-destinations" aria-label="Community pages">
-                    {COMMUNITY_NAVIGATION.map((destination) => (
-                        <NavigationItem
-                            key={destination}
-                            destination={destination}
-                            active={currentView === destination}
-                            onNavigate={onNavigate}
-                        />
-                    ))}
-                </nav>
-            )}
-            {STORE_VIEWS.includes(currentView) && (
-                <nav className="social-destinations" aria-label="Store pages">
-                    {STORE_NAVIGATION.map((destination) => (
-                        <NavigationItem
-                            key={destination}
-                            destination={destination}
-                            active={currentView === destination}
+                            active={isPrimaryCurrent(destination)}
+                            badgeCount={
+                                destination === "Wishlist"
+                                    ? wishlistCount
+                                    : destination === "Compare"
+                                        ? compareCount
+                                        : undefined
+                            }
                             onNavigate={onNavigate}
                         />
                     ))}

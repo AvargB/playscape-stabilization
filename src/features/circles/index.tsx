@@ -173,8 +173,7 @@ function CircleDirectory({
                 <div className="kicker">Your circles</div>
                 <h1>Gaming Circles</h1>
                 <p>
-                    Your joined circles are listed first, followed by open circles
-                    and invitations.
+                    Joined circles appear first, followed by open circles and invitations.
                 </p>
                 <div className="social-heading-actions">
                     <button
@@ -277,10 +276,9 @@ function GroupFinder({
     return (
         <section className="group-finder">
             <div className="kicker">Find a game</div>
-            <h2>Find a game for this circle</h2>
+            <h2>Find games for this circle</h2>
             <p className="social-muted">
-                Filter by play style, genre, mood, and player count. Results use
-                this circle’s current members.
+                Filter by play style, genre, mood, and player count. Results use current members.
             </p>
             <form
                 onSubmit={(event) => {
@@ -316,7 +314,7 @@ function GroupFinder({
                     ))}
                 </div>
                 <button className="primary" type="submit">
-                    Find our next game
+                    Find games
                     <Icon name="arrow" size={16} />
                 </button>
             </form>
@@ -580,7 +578,7 @@ function CirclePage({
                                         required
                                         value={draft}
                                         onChange={(event) => setDraft(event.target.value)}
-                                        placeholder="A game suggestion, a time to play, a little hello…"
+                                        placeholder="Suggest a game or time to play"
                                         maxLength={700}
                                     />
                                 </label>

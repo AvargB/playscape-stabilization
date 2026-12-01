@@ -20,7 +20,9 @@ export function GlobalFooter({ atmosphere, onNavigate }: GlobalFooterProps) {
             aria-label="Site footer"
             data-atmosphere={season}
         >
-            <p className="global-footer-disclaimer">PLAYSCAPE is a prototype.</p>
+            <p className="global-footer-disclaimer">
+                PLAYSCAPE is a prototype.
+            </p>
             <button
                 type="button"
                 className="global-footer-logo"
@@ -30,7 +32,7 @@ export function GlobalFooter({ atmosphere, onNavigate }: GlobalFooterProps) {
             >
                 <span className="brand-mark" aria-hidden="true" />
             </button>
-            <span className="global-footer-title">PLAYSCAPE</span>
+            <span className="global-footer-title brand">playscape</span>
         </footer>
     )
 }

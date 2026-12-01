@@ -417,22 +417,19 @@ function Discover({
         <section id="discover-content">
             <section className="intro">
                 <div className="eyebrow">
-                    <Icon name="spark" size={12} /> Don't search.
-                    Discover.
+                    <Icon name="spark" size={12} /> Game discovery
                 </div>
                 <h1>{title}</h1>
                 <p>
-                    Find a game based on the
-                    feeling you’re looking for.
+                    Find games by mood, playtime, player count, or budget.
                 </p>
             </section>
             <section className="finder" aria-label="Experience finder">
                 <div className="finder-head">
                     <h2>
-                        <Icon name="sliders" size={18} /> Your next
-                        great game
+                        <Icon name="sliders" size={18} /> Find a game
                     </h2>
-                    <p>Put in details to find a better match.</p>
+                    <p>Set your preferences to filter the catalog.</p>
                 </div>
                 <div className="finder-fields">
                     {["Mood", "Playtime", "Players", "Budget"].map(
@@ -614,14 +611,14 @@ function Discover({
                             {query
                                 ? "Your search results"
                                 : active
-                                    ? "Your next possibilities"
-                                    : "Picked for your kind of play"}
+                                    ? "Matches for you"
+                                    : "Recommended games"}
                         </h2>
                         <p>
                             {active || query
                                 ? shown.length +
                                 " matches · Sample prices in USD"
-                                : "Calm adventures. Surprising favorites. A good place to start."}
+                                : "Games selected from your preferences and activity."}
                         </p>
                     </div>
                     <button

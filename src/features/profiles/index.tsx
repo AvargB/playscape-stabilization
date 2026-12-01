@@ -543,7 +543,7 @@ export default function PlayerProfile({
                             ) : (
                                 <>
                                     <section className="profile-section">
-                                        <h2>Worlds worth wandering</h2>
+                                        <h2>Favorites</h2>
                                         <p className="social-muted">
                                             A personal collection of favorites,
                                             not a ranked list.
@@ -553,7 +553,7 @@ export default function PlayerProfile({
                                         ))}
                                     </section>
                                     <section className="profile-section">
-                                        <h2>Finished, but not forgotten</h2>
+                                        <h2>Completed games</h2>
                                         {p.completed.map((id) => (
                                             <RenderSmallGame id={id} key={id} />
                                         ))}
@@ -564,7 +564,7 @@ export default function PlayerProfile({
                         <aside className="community-sidebar">
                             <div className="side-card">
                                 <div className="kicker">
-                                    The beautiful overlap
+                                    Shared interests
                                 </div>
                                 <h2>{own ? "Your interests" : "What you share"}</h2>
                                 <div className="profile-shared">
@@ -580,8 +580,10 @@ export default function PlayerProfile({
                                 </div>
                                 <p className="social-muted">
                                     {own
-                                        ? `${relatedPeople.length} friends, a few familiar worlds, and plenty left to discover.`
-                                        : "A shared interest is a good reason to follow an unfamiliar recommendation."}
+                                    ? relatedPeople.length === 0
+                                        ? "You have not connected with any friends yet."
+                                        : `${relatedPeople.length} ${relatedPeople.length === 1 ? "friend shares" : "friends share"} some of your interests.`
+                                        : "You share these interests with this player."}
                                 </p>
                             </div>
                             <div className="side-card">

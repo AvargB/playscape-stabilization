@@ -13,7 +13,7 @@ export default function ReviewBreakdown({ breakdown }: ReviewBreakdownProps) {
     return (
         <section className="rvw-panel rvw-community" aria-labelledby={headingId}>
             <div className="kicker">Community review</div>
-            <h3 id={headingId}>A wider view, built only from reviews</h3>
+            <h3 id={headingId}>Community ratings</h3>
 
             {reviewCount === 0 ? (
                 <p className="social-muted">

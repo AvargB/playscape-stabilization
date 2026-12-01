@@ -83,6 +83,7 @@ function renderCartDialog(options = {}) {
             onComplete() {
                 return { ok: false, errors: [] }
             },
+            onViewLibrary() {},
         }),
     )
 }
@@ -154,6 +155,40 @@ test('upper-right cart control is accessible and announced with its count', () =
     assert.doesNotMatch(withoutCart, /Open prototype cart/)
 })
 
+test('upper-right compare shortcut shows its capacity and routes to Compare', () => {
+    const props = {
+        currentView: 'Discover',
+        atmosphere: 'Autumn',
+        wishlistCount: 0,
+        compareCount: 2,
+        onOpenCart() {},
+        menuOpen: false,
+        query: '',
+        onNavigate() {},
+        onToggleMenu() {},
+        onQueryChange() {},
+        onSearchSubmit() {},
+    }
+    const html = renderToStaticMarkup(React.createElement(MainNavigation, props))
+
+    assert.match(html, /aria-label="Open compare studio, 2 of 4 games selected"/)
+    assert.match(html, /class="compare-shortcut-count" aria-hidden="true">2\/4<\/span>/)
+    assert.ok(
+        html.indexOf('class="compare-shortcut"') < html.indexOf('class="cart-button"') &&
+            html.indexOf('class="cart-button"') < html.indexOf('class="avatar"'),
+        'compare should appear before the cart, with the cart next to player info',
+    )
+    assert.match(
+        readFileSync(new URL('../src/components/navigation/MainNavigation.tsx', import.meta.url), 'utf8'),
+        /onClick=\{\(\) => onNavigate\("Compare"\)\}/,
+    )
+
+    const compareHtml = renderToStaticMarkup(
+        React.createElement(MainNavigation, { ...props, currentView: 'Compare' }),
+    )
+    assert.match(compareHtml, /class="compare-shortcut"[^>]*aria-current="page"/)
+})
+
 test('direct game checkout and cart entry point coexist', () => {
     const app = readFileSync(new URL('PLAYSCAPE-cleaner.tsx', srcRoot), 'utf8')
     assert.match(app, /onCheckout=\{openCheckout\}/)
@@ -213,6 +248,22 @@ test('cart checkout lists every game and exposes remove and clear controls', () 
     assert.match(html, /Continue to payment/)
 })
 
+test('multi-game cart lets each game have its own purchase destination', () => {
+    const html = renderCartDialog({
+        games: [getGameById(STARDEW), getGameById(SHORT_HIKE)],
+        cartMode: true,
+    })
+
+    assert.match(html, /Who gets each game\?/)
+    assert.match(html, /Choose who gets each game/)
+    assert.match(html, /aria-label="Who gets Stardew Valley\?"/)
+    assert.match(html, /aria-label="Who gets A Short Hike\?"/)
+    assert.equal((html.match(/class="chk-cart-assignment"/g) ?? []).length, 2)
+    assert.equal((html.match(/>For me<\/button>/g) ?? []).length, 2)
+    assert.equal((html.match(/>Gift<\/button>/g) ?? []).length, 2)
+    assert.doesNotMatch(html, /aria-label="Purchase type"/)
+})
+
 test('a single cart item still uses the cart presentation and controls', () => {
     const html = renderCartDialog({
         games: [getGameById(STARDEW)],
@@ -221,6 +272,7 @@ test('a single cart item still uses the cart presentation and controls', () => {
     assert.match(html, /Prototype cart · 1 game/)
     assert.match(html, /aria-label="Remove Stardew Valley from cart"/)
     assert.match(html, /Clear cart/)
+    assert.match(html, /aria-label="Purchase type"/)
     assert.doesNotMatch(html, /Add to cart/)
     assert.match(html, /Continue to payment/)
 })
@@ -243,6 +295,42 @@ test('batch receipt keeps one simulated record per cart game', () => {
     assert.equal((html.match(/data-transaction-reference="true"/g) ?? []).length, 2)
     assert.equal((html.match(/class="chk-success-icon"/g) ?? []).length, 1)
     assert.match(html, /class="chk-receipt"[^>]*>\s*<span class="chk-success-icon"/)
+})
+
+test('mixed cart receipt identifies each gift recipient and personal purchase', () => {
+    const personal = transaction({
+        id: 'cart-personal',
+        session: { id: 'cart-personal', gameId: STARDEW },
+    })
+    const jamieGift = transaction({
+        id: 'cart-gift-jamie',
+        session: {
+            id: 'cart-gift-jamie',
+            gameId: SHORT_HIKE,
+            purchaseType: 'gift',
+            recipientId: 'jamie',
+        },
+    })
+    const alexGift = transaction({
+        id: 'cart-gift-alex',
+        session: {
+            id: 'cart-gift-alex',
+            gameId: 504230,
+            purchaseType: 'gift',
+            recipientId: 'alex',
+        },
+    })
+    const html = renderCartDialog({
+        games: [getGameById(STARDEW), getGameById(SHORT_HIKE), getGameById(504230)],
+        step: 'complete',
+        completed: [personal, jamieGift, alexGift],
+    })
+
+    assert.match(html, /Order complete/)
+    assert.match(html, /To Jamie Lee/)
+    assert.match(html, /To Alex Kim/)
+    assert.match(html, /View in library/)
+    assert.doesNotMatch(html, /View recipient’s profile/)
 })
 
 test('receipt success badge sits inside the first receipt corner', () => {

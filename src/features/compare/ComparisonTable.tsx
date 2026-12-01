@@ -52,7 +52,7 @@ export default function ComparisonTable({
             <div className="cmp-panel-head">
                 <div>
                     <div className="kicker">Side by side</div>
-                    <h2 id="cmp-table-heading">Comparison workspace</h2>
+                    <h2 id="cmp-table-heading">Side-by-side comparison</h2>
                 </div>
                 <div className="cmp-filters" role="group" aria-label="Comparison categories">
                     {FILTERS.map(({ id, label }) => (

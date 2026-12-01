@@ -8,14 +8,14 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { COMMUNITY_NAVIGATION, MainNavigation, MOBILE_NAVIGATION, PRIMARY_NAVIGATION, STORE_NAVIGATION } from '../src/components/navigation/MainNavigation.tsx'
 
-test('shared navigation uses umbrella destinations to keep the top bar small', () => {
-  assert.deepEqual(PRIMARY_NAVIGATION, ['Discover', 'Browse', 'Wishlist', 'Community'])
-  assert.deepEqual(MOBILE_NAVIGATION, ['Discover', 'Browse', 'Wishlist', 'Community'])
+test('shared navigation exposes key destinations directly in the required order', () => {
+  assert.deepEqual(PRIMARY_NAVIGATION, ['Discover', 'Browse', 'Compare', 'Wishlist', 'Community', 'Gaming Circles', 'The Web'])
+  assert.deepEqual(MOBILE_NAVIGATION, ['Discover', 'Browse', 'Compare', 'Wishlist', 'Community', 'Gaming Circles', 'The Web'])
   assert.deepEqual(COMMUNITY_NAVIGATION, ['Community', 'The Web', 'Gaming Circles'])
   assert.deepEqual(STORE_NAVIGATION, ['Browse', 'Compare'])
 })
 
-test('Community and Store expose their child pages beneath the umbrella links', () => {
+test('Community and Store destinations are available directly in the top navigation', () => {
   const props = {
     atmosphere: 'Autumn',
     wishlistCount: 0,
@@ -29,16 +29,16 @@ test('Community and Store expose their child pages beneath the umbrella links', 
   const communityHtml = renderToStaticMarkup(
     React.createElement(MainNavigation, { ...props, currentView: 'The Web' }),
   )
-  assert.match(communityHtml, /aria-label="Community pages"/)
+  assert.match(communityHtml, /aria-label="Main navigation"/)
   assert.match(communityHtml, /aria-current="page">The Web/)
   assert.match(communityHtml, />Gaming Circles</)
 
   const storeHtml = renderToStaticMarkup(
     React.createElement(MainNavigation, { ...props, currentView: 'Compare' }),
   )
-  assert.match(storeHtml, /aria-label="Store pages"/)
+  assert.match(storeHtml, /aria-label="Main navigation"/)
   assert.match(storeHtml, /aria-current="page">Compare/)
-  assert.match(storeHtml, />Store</)
+  assert.match(storeHtml, />Store/)
 })
 
 test('current player profile uses the Sarah Chen identity while preserving the canonical ID', () => {

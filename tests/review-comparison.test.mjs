@@ -60,9 +60,9 @@ test('comparison page exposes review context without assigning a verdict', () =>
     )
 
     assert.match(html, /rvw-compare-note/)
-    assert.match(html, /Review facts are context, not a ranking verdict/)
-    assert.match(html, /assigns no overall score/)
-    assert.match(html, /Read direct\s+friend reviews in game details/)
+    assert.match(html, /Reviews are shown for context, not used to rank games/)
+    assert.match(html, /Games are not ranked/)
+    assert.match(html, /Read friend reviews in game details/)
     assert.match(html, /Community reviews/)
     assert.match(html, /Reviewer-supplied overall/)
     assert.match(html, /Friends&#x27; reviews|Friends’ reviews/)

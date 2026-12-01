@@ -367,18 +367,18 @@ function CommunityPreview() {
             <div className="section-head">
                 <div>
                     <div className="kicker">
-                        A little inspiration from your friends
+                        From your friends
                     </div>
-                    <h2>Good games. Better together.</h2>
+                    <h2>Games your friends recommend</h2>
                     <p>
-                        The best discoveries sometimes start with someone else.
+                        See what your friends are playing and recommending.
                     </p>
                 </div>
                 <button
                     className="text-button"
                     onClick={() => c.go("Community")}
                 >
-                    Your community
+                    Community
                     <Icon name="arrow" size={15} />
                 </button>
             </div>
@@ -397,7 +397,7 @@ function CommunityPreview() {
                     className="text-button"
                     onClick={() => c.go("Gaming Circles", "afterhours")}
                 >
-                    Find your next group game
+                    Find a game for your circle
                     <Icon name="arrow" size={14} />
                 </button>
             </div>
@@ -425,12 +425,12 @@ function SocialDialog() {
         }
     }, [d?.type, inviteSuggestions, friend])
     const titles: any = {
-        createCircle: "A little circle of your own.",
-        recommend: "Pass a good game along.",
-        invite: "Make room for a friend.",
-        privacy: "Your space. Your boundaries.",
-        circleGame: "Our next shared world.",
-        shareWishlist: "A wishlist worth sharing.",
+        createCircle: "Create a circle",
+        recommend: "Recommend a game",
+        invite: "Invite a friend",
+        privacy: "Privacy settings",
+        circleGame: "Choose a circle game",
+        shareWishlist: "Share your wishlist",
     }
     function submit(e: any) {
         e.preventDefault()
@@ -925,10 +925,15 @@ export default function Playscape({
             return
         }
         setCompareIds(result.newIds)
-        setNotice("")
+        const game = resolveGameRecord(id, data)
+        setNotice(
+            `${game?.title || "Game"} added to comparison · ${result.newIds.length}/4 selected`
+        )
     }
     function removeFromCompare(id: number) {
         setCompareIds((current) => removeGameFromComparison(id, current))
+        const game = resolveGameRecord(id, data)
+        setNotice(`${game?.title || "Game"} removed from comparison`)
     }
     function resetComparison() {
         setCompareIds(clearComparison())
@@ -1312,13 +1317,13 @@ export default function Playscape({
  .ps .finder{border:1px solid var(--line);border-radius:var(--radius);padding:25px 26px;background:var(--surface);position:relative}.ps .finder-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.ps .finder-head h2{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}.ps .finder-head p{font-size:11px;color:var(--muted)}.ps .finder-fields{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:12px;align-items:end}.ps label{display:flex;flex-direction:column;gap:7px;font-size:10px;color:var(--muted)}.ps select{width:100%;min-width:0;border:1px solid var(--line);padding:12px 10px;background:var(--bg);color:var(--text);border-radius:5px;height:44px;font-size:11px}.ps .primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--accent);color:var(--ink);border-radius:5px;padding:13px 19px;font-size:12px;font-weight:600;min-height:44px}.ps .advanced{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-top:15px;padding:0}.ps .advanced-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;max-width:550px}.ps .finder-foot{display:flex;justify-content:space-between}.ps .reset{font-size:10px;color:var(--muted);padding-top:14px}
  .ps .section{padding-top:48px}.ps .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:21px}.ps .kicker{text-transform:uppercase;font-size:9px;letter-spacing:1.7px;color:var(--muted);margin-bottom:6px}.ps .section-head h2{font:500 32px/1.2 var(--heading);letter-spacing:-.4px}.ps .section-head p{font-size:11px;color:var(--muted);margin-top:7px}.ps .text-button{display:flex;align-items:center;gap:8px;font-size:11px;padding:0 0 3px}.ps .games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.ps .game{min-width:0}.ps .game-art{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1.92;background:var(--surface)}.ps .art-button{padding:0;display:block;width:100%;height:100%}.ps .game-art img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.ps .game-art:hover img{transform:scale(1.05)}.ps .save{position:absolute;right:9px;top:9px;background:#13211cc9;backdrop-filter:blur(5px);border:1px solid #ffffff44;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;color:#fff}.ps .save.saved{background:var(--accent);color:var(--ink)}.ps .explore{position:absolute;bottom:0;left:0;right:0;padding:8px;display:flex;justify-content:center;align-items:center;gap:8px;background:#101b16db;color:#fff;opacity:0;transition:opacity .2s;font-size:11px}.ps .art-button:hover .explore,.ps .art-button:focus-visible .explore{opacity:1}.ps .game-info{padding:14px 1px 0}.ps .game-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;font-weight:500}.ps .game-title button{padding:0;text-align:left;font-weight:600;font-size:13px}.ps .game-title>span{font-size:11px;white-space:nowrap}.ps .game-info>p{font-size:10px;color:var(--muted);margin-top:5px}.ps .game-meta{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin:12px 0}.ps .why{display:flex;align-items:start;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:9px;color:var(--accent);line-height:1.6}
  .ps .editorial{margin-top:43px;min-height:240px;border-radius:var(--radius);overflow:hidden;position:relative;padding:34px 39px;background:#243c30;color:#fff;display:flex;align-items:center;isolation:isolate}.ps .editorial:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#14281ef5 3%,#14281edb 37%,#14281e05 100%),url('https://images.unsplash.com/photo-1511884642898-4c92249e20b6?auto=format&fit=crop&w=1800&q=85') center 60%/cover;z-index:-1}.ps .editorial h2{font:500 39px/1.1 'Cormorant Garamond',Georgia,serif;margin:11px 0}.ps .editorial p{font-size:11px;color:#d2ddce;max-width:330px}.ps .editorial button{margin-top:21px;font-size:11px;border-bottom:1px solid #d2ddce;padding:0 0 5px;display:flex;align-items:center;gap:18px}.ps .editorial .kicker{color:#d7e9bf}
- .ps .bottom{padding:38px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.ps .bottom h2{font:500 26px var(--heading)}.ps .bottom p{font-size:11px;color:var(--muted);margin-top:4px}.ps .people{display:flex;align-items:center;gap:11px}.ps .faces{display:flex;padding-left:8px}.ps .faces span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:10px;color:#1e3428;background:#b4c6a4}.ps .faces span:nth-child(2){background:#dcc9b6}.ps .faces span:nth-child(3){background:#b4c2d6}.ps .global-footer{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(16px,3vw,48px);padding:22px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.ps .global-footer-disclaimer{justify-self:start;max-width:420px;line-height:1.6;font-size:11px;color:var(--muted)}.ps .global-footer-logo{justify-self:center;display:grid;place-items:center;padding:0 10px;border-radius:10px;line-height:1}.ps .global-footer-logo .brand-mark{width:30px;height:30px;box-shadow:none;transition:transform .18s ease,box-shadow .18s ease}.ps .global-footer-logo:hover .brand-mark,.ps .global-footer-logo:focus-visible .brand-mark{transform:rotate(-12deg) translateY(-2px);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 24%,transparent),0 0 20px color-mix(in srgb,var(--accent) 32%,transparent)}.ps .global-footer-title{justify-self:end;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--text)}@media(max-width:1100px){.ps .global-footer-disclaimer{max-width:320px;font-size:10px}.ps .global-footer-title{font-size:11px}}@media(max-width:800px){.ps .global-footer{column-gap:10px;padding:18px 0 20px;font-size:9px}.ps .global-footer-disclaimer{max-width:none;font-size:9px;line-height:1.45;overflow-wrap:anywhere}.ps .global-footer-logo{padding:0 5px}.ps .global-footer-logo .brand-mark{width:24px;height:24px}.ps .global-footer-title{font-size:9px;letter-spacing:.1em}}
+ .ps .bottom{padding:38px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:20px}.ps .bottom h2{font:500 26px var(--heading)}.ps .bottom p{font-size:11px;color:var(--muted);margin-top:4px}.ps .people{display:flex;align-items:center;gap:11px}.ps .faces{display:flex;padding-left:8px}.ps .faces span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:10px;color:#1e3428;background:#b4c6a4}.ps .faces span:nth-child(2){background:#dcc9b6}.ps .faces span:nth-child(3){background:#b4c2d6} .ps .global-footer{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(16px,3vw,48px);padding:22px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.ps .global-footer-disclaimer{justify-self:start;max-width:420px;line-height:1.6;font-size:11px;color:var(--muted)}.ps .global-footer-logo{justify-self:center;display:grid;place-items:center;padding:0 10px;border-radius:10px;line-height:1} .ps .global-footer-logo .brand-mark{width:36px;height:44px;box-shadow:none;transition:transform .18s ease,filter .18s ease}.ps .global-footer-logo:hover .brand-mark,.ps .global-footer-logo:focus-visible .brand-mark{transform:translateY(-2px);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent))}.ps .global-footer-title{justify-self:end;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--text)}@media(max-width:1100px){.ps .global-footer-disclaimer{max-width:320px;font-size:10px}.ps .global-footer-title{font-size:11px}}@media(max-width:800px){ .ps .global-footer{column-gap:10px;padding:18px 0 20px;font-size:9px}.ps .global-footer-disclaimer{max-width:none;font-size:9px;line-height:1.45;overflow-wrap:anywhere}.ps .global-footer-logo{padding:0 5px}.ps .global-footer-logo .brand-mark{width:30px;height:37px}.ps .global-footer-title{font-size:9px;letter-spacing:.1em}}
  .ps .veil{position:fixed;inset:0;z-index:100;background:#0009;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:24px}.ps .modal{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:30px;width:760px;max-width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 100px #0007}.ps .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:15px}.ps .modal-head h2{font:500 32px var(--heading)}.ps .icon-button{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}.ps .modal>p{color:var(--muted);font-size:13px;margin-bottom:20px}.ps .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ps .theme-choice{padding:23px;border:1px solid var(--line);border-radius:10px;text-align:left;min-height:130px;background:var(--surface);display:flex;flex-direction:column;align-items:start;gap:9px}.ps .theme-choice strong{font-size:22px}.ps .theme-choice small{font-size:11px}.ps .theme-choice.summer{background:#ffdf9e;color:#553219;border-radius:24px 7px 24px 7px;font-family:Syne}.ps .theme-choice.spring{background:#dde9ce;color:#2a4931;border-radius:35px 35px 12px 35px;font-family:'Cormorant Garamond'}.ps .theme-choice.autumn{background:#293e30;color:#efe7d1;border:1px double #bda77b;font-family:'Cormorant Garamond'}.ps .theme-choice.winter{background:linear-gradient(120deg,#20323d,#14212a);color:#d9e8f1;border-radius:0;font-family:Inter}.ps .theme-choice[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.ps .setting{display:flex;align-items:center;justify-content:space-between;margin-top:25px;padding-top:20px;border-top:1px solid var(--line);font-size:12px}.ps .setting input{accent-color:var(--accent);width:18px;height:18px}.ps .detail-img{width:100%;border-radius:var(--radius);margin-bottom:20px}.ps .detail-meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:19px}.ps .pill{border:1px solid var(--line);padding:6px 10px;border-radius:30px;font-size:10px;color:var(--muted)}.ps .detail-actions{display:flex;gap:15px;margin-top:22px;align-items:center}.ps .empty{padding:35px;border:1px solid var(--line);border-radius:var(--radius);text-align:center;grid-column:1/-1;color:var(--muted)}.ps .modal .games{grid-template-columns:1fr 1fr}.ps .summary{padding:17px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--muted);border-radius:var(--radius);margin-top:20px}.ps .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);padding:13px 20px;z-index:120;border-radius:8px}
  .ps.summer h1{font-size:55px;font-weight:700;letter-spacing:-2.7px}.ps.summer .season{border-radius:24px 6px 24px 6px;box-shadow:4px 5px 0 #dfb989}.ps.summer .primary{border-radius:30px;box-shadow:3px 3px 0 #b83f20}.ps.summer .finder{border:2px solid var(--text);box-shadow:5px 5px 0 #e8c797}.ps.spring h1{font-size:72px}.ps.spring .season:nth-child(odd){border-radius:70px 70px 20px 20px}.ps.spring .finder{border-radius:28px 8px 28px 8px}.ps.spring .primary{border-radius:30px}.ps.autumn .finder{border-top:3px double #687356}.ps.autumn .season h2{font-style:italic}.ps.winter .intro{padding:55px 0 40px}.ps.winter h1{font-size:47px;letter-spacing:-2px;font-weight:400}.ps.winter .season{filter:saturate(.55)}.ps.winter .finder{background:linear-gradient(125deg,#ffffff0c,#ffffff02);backdrop-filter:blur(12px)}.ps.winter .primary{border-radius:0}.ps.winter .section-head h2{font-size:26px}
  @media(min-width:1450px){.ps .wrap{padding:0 70px}.ps .season{height:300px}.ps .intro{padding-top:55px}}
  @media(max-width:1100px){.ps .wrap{padding:0 32px}.ps .nav{gap:24px}.ps .navlinks{gap:19px}.ps .navlinks button{font-size:11px}.ps .search{width:140px}.ps .brand{font-size:21px}.ps .navtools{gap:10px}.ps .finder-fields{grid-template-columns:repeat(4,1fr)}.ps .finder-fields .primary{grid-column:1/-1}.ps .season{padding:18px 15px;height:245px}.ps .season-top{left:15px;right:15px}.ps .season .tags{font-size:8px}.ps .games{gap:14px}.ps .game-meta{font-size:8px}.ps .game-meta span:last-child{display:none}}
  @media(max-width:800px){.ps .navlinks{display:none}.ps .nav{height:74px}.ps .mobile-menu{display:block;padding:3px}.ps .mobile-links{display:flex;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}.ps h1{font-size:56px}.ps .season-grid{grid-template-columns:1fr 1fr;gap:17px}.ps .season{height:230px}.ps .games{grid-template-columns:1fr 1fr;gap:27px 19px}.ps .intro{padding-top:35px}.ps .finder-head{gap:20px}.ps .finder-head p{max-width:180px;text-align:right}.ps.summer h1{font-size:43px}.ps.winter h1{font-size:40px}.ps .bottom h2{font-size:23px}}
- @media(max-width:500px){.ps .wrap{padding:0 21px}.ps .nav{gap:16px}.ps .brand{font-size:20px}.ps .brand-mark{width:22px;height:24px}.ps .search{width:35px;padding:6px;border:0}.ps .search input{position:absolute;width:1px;opacity:0}.ps .search:focus-within{position:absolute;left:21px;right:21px;width:auto;background:var(--surface);padding:12px;z-index:10}.ps .search:focus-within input{position:relative;width:100%;opacity:1}.ps .navtools{gap:10px}.ps .atmosbar{padding-top:19px}.ps .online{font-size:9px}.ps .theme-trigger{font-size:9px;padding:6px 9px}.ps .theme-trigger span{display:none}.ps .intro{padding:35px 0 28px}.ps h1{font-size:47px;letter-spacing:-1.3px;max-width:350px;margin:13px auto}.ps .intro>p{font-size:12px;max-width:270px;margin:auto;line-height:1.7}.ps .eyebrow{font-size:8px;letter-spacing:1.8px}.ps .season-grid{gap:14px}.ps .season{height:226px;padding:17px 13px}.ps .season-top{top:15px;left:13px;right:13px}.ps .season-top>span{font-size:7px;padding:4px 6px}.ps .season h2{font-size:30px}.ps .season .line{font-size:10px;line-height:1.5;max-width:120px}.ps .season .tags{font-size:8px;line-height:1.6;min-height:25px}.ps .season-bottom{font-size:9px;margin-top:11px}.ps .season-bottom svg{width:14px}.ps .mood-note{font-size:9px;flex-wrap:wrap;gap:4px;margin:20px 0 24px}.ps .mood-note button{font-size:9px}.ps .finder{padding:21px 17px}.ps .finder-head{display:block;margin-bottom:19px}.ps .finder-head h2{font-size:16px}.ps .finder-head p{max-width:none;text-align:left;font-size:10px;margin:7px 0 0 28px}.ps .finder-fields{grid-template-columns:1fr 1fr;gap:14px 11px}.ps select{font-size:11px}.ps .finder-foot{gap:8px}.ps .advanced{font-size:9px}.ps .section{padding-top:36px}.ps .section-head{gap:14px}.ps .section-head h2{font-size:28px}.ps .section-head p{font-size:10px}.ps .text-button{font-size:10px;white-space:nowrap}.ps .games{gap:24px 14px}.ps .game-title{display:block}.ps .game-title button{font-size:12px}.ps .game-title>span{display:block;margin-top:5px}.ps .game-art{aspect-ratio:1.35}.ps .game-info{padding-top:11px}.ps .game-info>p{font-size:9px}.ps .game-meta{margin:9px 0}.ps .why{font-size:8px;gap:4px}.ps .why svg{width:11px}.ps .save{width:27px;height:27px;top:6px;right:6px}.ps .editorial{padding:29px 23px;min-height:250px;margin-top:31px}.ps .editorial h2{font-size:34px}.ps .editorial p{max-width:220px;font-size:10px}.ps .bottom{display:block;padding:27px 0}.ps .people{margin-top:19px}.ps footer{gap:20px;font-size:8px}.ps footer .brand{font-size:15px}.ps .veil{padding:13px}.ps .modal{padding:21px}.ps .modal-head h2{font-size:28px}.ps .theme-choice{padding:17px;min-height:140px}.ps .theme-choice strong{font-size:20px}.ps .theme-choice small{font-size:10px}.ps.summer h1{font-size:37px}.ps.spring h1{font-size:52px}.ps.winter h1{font-size:36px;line-height:1.2}.ps.winter .intro{padding:40px 0 30px}.ps .explore{display:none}}
+ @media(max-width:500px){.ps .wrap{padding:0 21px}.ps .nav{gap:16px}.ps .brand{font-size:20px}.ps .brand-mark{width:26px;height:32px}.ps .search{width:35px;padding:6px;border:0}.ps .search input{position:absolute;width:1px;opacity:0}.ps .search:focus-within{position:absolute;left:21px;right:21px;width:auto;background:var(--surface);padding:12px;z-index:10}.ps .search:focus-within input{position:relative;width:100%;opacity:1}.ps .navtools{gap:10px}.ps .atmosbar{padding-top:19px}.ps .online{font-size:9px}.ps .theme-trigger{font-size:9px;padding:6px 9px}.ps .theme-trigger span{display:none}.ps .intro{padding:35px 0 28px}.ps h1{font-size:47px;letter-spacing:-1.3px;max-width:350px;margin:13px auto}.ps .intro>p{font-size:12px;max-width:270px;margin:auto;line-height:1.7}.ps .eyebrow{font-size:8px;letter-spacing:1.8px}.ps .season-grid{gap:14px}.ps .season{height:226px;padding:17px 13px}.ps .season-top{top:15px;left:13px;right:13px}.ps .season-top>span{font-size:7px;padding:4px 6px}.ps .season h2{font-size:30px}.ps .season .line{font-size:10px;line-height:1.5;max-width:120px}.ps .season .tags{font-size:8px;line-height:1.6;min-height:25px}.ps .season-bottom{font-size:9px;margin-top:11px}.ps .season-bottom svg{width:14px}.ps .mood-note{font-size:9px;flex-wrap:wrap;gap:4px;margin:20px 0 24px}.ps .mood-note button{font-size:9px}.ps .finder{padding:21px 17px}.ps .finder-head{display:block;margin-bottom:19px}.ps .finder-head h2{font-size:16px}.ps .finder-head p{max-width:none;text-align:left;font-size:10px;margin:7px 0 0 28px}.ps .finder-fields{grid-template-columns:1fr 1fr;gap:14px 11px}.ps select{font-size:11px}.ps .finder-foot{gap:8px}.ps .advanced{font-size:9px}.ps .section{padding-top:36px}.ps .section-head{gap:14px}.ps .section-head h2{font-size:28px}.ps .section-head p{font-size:10px}.ps .text-button{font-size:10px;white-space:nowrap}.ps .games{gap:24px 14px}.ps .game-title{display:block}.ps .game-title button{font-size:12px}.ps .game-title>span{display:block;margin-top:5px}.ps .game-art{aspect-ratio:1.35}.ps .game-info{padding-top:11px}.ps .game-info>p{font-size:9px}.ps .game-meta{margin:9px 0}.ps .why{font-size:8px;gap:4px}.ps .why svg{width:11px}.ps .save{width:27px;height:27px;top:6px;right:6px}.ps .editorial{padding:29px 23px;min-height:250px;margin-top:31px}.ps .editorial h2{font-size:34px}.ps .editorial p{max-width:220px;font-size:10px}.ps .bottom{display:block;padding:27px 0}.ps .people{margin-top:19px}.ps footer{gap:20px;font-size:8px}.ps footer .brand{font-size:15px}.ps .veil{padding:13px}.ps .modal{padding:21px}.ps .modal-head h2{font-size:28px}.ps .theme-choice{padding:17px;min-height:140px}.ps .theme-choice strong{font-size:20px}.ps .theme-choice small{font-size:10px}.ps.summer h1{font-size:37px}.ps.spring h1{font-size:52px}.ps.winter h1{font-size:36px;line-height:1.2}.ps.winter .intro{padding:40px 0 30px}.ps .explore{display:none}}
  @media(prefers-reduced-motion:reduce){.ps,.ps *{transition:none!important;scroll-behavior:auto!important}}
  /* ===== Clean & professional pass ===== */
  .ps{overflow-x:clip;overflow-y:visible;font-size:15px;line-height:1.6}
@@ -1411,8 +1416,8 @@ export default function Playscape({
  .ps .wrap{max-width:1360px;padding-inline:clamp(20px,4vw,64px)}
  .ps .nav{height:76px;gap:clamp(18px,2.5vw,36px);border-bottom:1px solid #ffffff12;background:#0b0e16e8;backdrop-filter:blur(18px);position:sticky;top:0;z-index:70}
  .ps .brand{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-1.3px;color:#fff}
- .ps .brand-mark{border-radius:8px 13px 8px 13px;transform:rotate(-12deg);background:linear-gradient(145deg,#9b83ff,var(--accent));border:0;width:27px;height:27px;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 25%,transparent)}
- .ps .brand-mark:after{inset:7px;border:2px solid #111522;border-radius:50%;}
+ .ps .brand-mark{width:34px;height:42px;display:inline-block;flex:0 0 auto;position:relative;overflow:visible;border:0!important;border-radius:0!important;outline:0!important;transform:none;background:linear-gradient(135deg,#9b83ff 0%,#9b83ff 30%,var(--accent) 75%,var(--accent) 100%)!important;-webkit-mask-image:url('/playscapelogo.png')!important;mask-image:url('/playscapelogo.png')!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;box-shadow:none!important}
+ .ps .brand-mark:before,.ps .brand-mark:after{content:none!important;display:none!important}
  .ps .navlinks{gap:clamp(14px,2vw,28px)}.ps .navlinks button{font-size:13px;font-weight:600;color:#929db2;transition:color .18s}
  .ps .navlinks button:hover,.ps .navlinks button.current{color:#fff}.ps .navlinks .current:after{height:3px;border-radius:4px 4px 0 0;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 55%,transparent)}
  .ps .navtools{gap:13px}.ps .search{width:clamp(155px,18vw,245px);border-radius:10px;background:#ffffff08;border-color:#ffffff18;padding:10px 13px}
@@ -1489,7 +1494,7 @@ export default function Playscape({
    background:rgba(13,17,27,.9); backdrop-filter:blur(20px);
  }
  .ps .brand { font-size:22px; letter-spacing:-1.1px; }
- .ps .brand-mark { width:24px; height:24px; box-shadow:none; }
+ .ps .brand-mark { width:30px; height:37px; box-shadow:none; }
  .ps .navlinks { gap:clamp(12px,1.8vw,24px); }
  .ps .navlinks button { font-size:12px; font-weight:500; }
  .ps .navlinks .current:after { height:2px; box-shadow:none; }
@@ -2369,6 +2374,7 @@ export default function Playscape({
                     currentView={view}
                     atmosphere={atmos}
                     wishlistCount={saved.length}
+                    compareCount={compareIds.length}
                     cartCount={cart.gameIds.length}
                     onOpenCart={openCartCheckout}
                     menuOpen={menu}
@@ -2595,8 +2601,7 @@ export default function Playscape({
                             ) : panel === "Wishlist" ? (
                                 <>
                                     <p>
-                                        Your saved worlds, all in one place.
-                                        Saved on this browser.
+                                        Games saved on this browser.
                                     </p>
                                     <WishlistSocial />
                                     <div className="games">
@@ -2605,18 +2610,15 @@ export default function Playscape({
                                             .map(card)}
                                         {!saved.length && (
                                             <div className="empty">
-                                                A new adventure is waiting. Save
-                                                a game using its heart button.
+                                                No games saved yet. Use a game's
+                                                heart button to add it.
                                             </div>
                                         )}
                                     </div>
                                 </>
                             ) : panel === "Friends’ picks" ? (
                                 <>
-                                    <p>
-                                        Sample friend recommendations to spark
-                                        your next discovery.
-                                    </p>
+                                    <p>Games recommended by your friends.</p>
                                     <div className="summary">
                                         Jamie recommends A Short Hike for a
                                         peaceful evening. Alex is building a
@@ -2636,14 +2638,12 @@ export default function Playscape({
                             ) : (
                                 <>
                                     <p>
-                                        The Web is the next chapter: explore the
-                                        connections between friends, games, and
-                                        shared interests.
+                                        Explore connections between friends,
+                                        games, and shared interests.
                                     </p>
                                     <div className="summary">
-                                        This first stage focuses on Discover and
-                                        Atmospheres. The interactive social
-                                        network will follow in the next stage.
+                                        Select a person or game to see its
+                                        connections.
                                     </div>
                                     <button
                                         className="primary"
@@ -2652,7 +2652,7 @@ export default function Playscape({
                                             setPanel("Friends’ picks")
                                         }
                                     >
-                                        Explore sample friends’ picks
+                                        View friends’ picks
                                     </button>
                                 </>
                             )}

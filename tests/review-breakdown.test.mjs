@@ -76,5 +76,5 @@ test('game details render the community review alongside the submission form', (
     assert.match(html, /rvw-community/)
     assert.match(html, /8\.5/)
     assert.match(html, /Write a review|Revise your review/)
-    assert.match(html, /Through your friends/)
+    assert.match(html, /Friend activity/)
 })

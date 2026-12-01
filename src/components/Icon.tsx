@@ -48,6 +48,12 @@ export function Icon({ name, size = 18 }: { name: string; size?: number }) {
             </>
         ),
         close: <path d="m6 6 12 12M6 18 18 6" />,
+        info: (
+            <>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v6M12 7.5v.5" />
+            </>
+        ),
         sliders: (
             <>
                 <path d="M4 7h16M4 17h16" />

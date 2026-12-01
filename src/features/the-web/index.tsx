@@ -9,6 +9,7 @@ import {
     type SocialPerson,
     type SocialState,
 } from "../../socialData"
+import { loadWebGuideSeen, saveWebGuideSeen } from "../../social"
 
 export type WebNode = {
     id: string
@@ -507,6 +508,7 @@ export default function TheWeb({
     const [zoom, setZoom] = React.useState(1)
     const [pan, setPan] = React.useState({ x: 0, y: 0 })
     const [size, setSize] = React.useState({ width: 1200, height: 680 })
+    const [showGuide, setShowGuide] = React.useState(false)
     const canvas = React.useRef<HTMLDivElement>(null)
     const pointers = React.useRef(new Map<number, { x: number; y: number }>())
     const drag = React.useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
@@ -529,6 +531,10 @@ export default function TheWeb({
         })
         observer.observe(canvas.current)
         return () => observer.disconnect()
+    }, [])
+
+    React.useEffect(() => {
+        setShowGuide(!loadWebGuideSeen())
     }, [])
 
     React.useEffect(() => {
@@ -685,6 +691,11 @@ export default function TheWeb({
         setZoom(1)
         setPan({ x: 0, y: 0 })
         lastFocus.current = null
+    }
+
+    function dismissGuide() {
+        setShowGuide(false)
+        saveWebGuideSeen()
     }
 
     function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
@@ -904,6 +915,50 @@ export default function TheWeb({
                         <span className="webgraph-key wishlist" /> Wishlisted
                     </span>
                 </p>
+
+                {showGuide && (
+                    <aside
+                        className="webgraph-guide"
+                        role="dialog"
+                        aria-modal="false"
+                        aria-labelledby="webgraph-guide-title"
+                    >
+                        <div className="webgraph-guide-heading">
+                            <div>
+                                <div className="webgraph-context-kicker">The Web</div>
+                                <h2 id="webgraph-guide-title">How it works</h2>
+                            </div>
+                            <button
+                                type="button"
+                                className="icon-button"
+                                aria-label="Close The Web guide"
+                                onClick={dismissGuide}
+                            >
+                                <Icon name="close" size={12} />
+                            </button>
+                        </div>
+                        <div className="webgraph-guide-grid">
+                            <p><span className="webgraph-guide-node person" /> <strong>Players</strong> are people in your network.</p>
+                            <p><span className="webgraph-guide-node game" /> <strong>Games</strong> are titles in their collections.</p>
+                            <p><span className="webgraph-guide-line" /> <strong>Connections</strong> show ownership, wishlists, and shared interests.</p>
+                        </div>
+                        <p className="webgraph-guide-tip">Select any node to inspect it. Use the context panel to open a profile or game.</p>
+                        <button type="button" className="webgraph-action" onClick={dismissGuide}>
+                            Got it
+                        </button>
+                    </aside>
+                )}
+
+                {!showGuide && (
+                    <button
+                        type="button"
+                        className="webgraph-help"
+                        aria-label="Open The Web guide"
+                        onClick={() => setShowGuide(true)}
+                    >
+                        <Icon name="info" size={12} /> How this works
+                    </button>
+                )}
 
                 {activeNode && (
                     <aside className="webgraph-context" aria-live="polite">
