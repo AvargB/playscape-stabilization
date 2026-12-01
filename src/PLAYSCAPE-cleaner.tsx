@@ -1870,10 +1870,10 @@ export default function Playscape({
 .ps .finder-actions{
   grid-column:1/-1;
   display:grid;
-  grid-template-columns:240px 104px;
+  grid-template-columns:240px 136px;
   gap:8px;
   min-width:0;
-  width:352px;
+  width:384px;
   max-width:100%;
 }
 .ps .finder-actions .primary{
@@ -1882,8 +1882,18 @@ export default function Playscape({
   white-space:nowrap !important;
 }
 .ps .finder-actions .randomize-button{
-  min-width:104px !important;
+  min-width:136px !important;
   white-space:nowrap !important;
+}
+.ps .finder-fields select{
+  appearance:none;
+  padding-right:32px;
+  background-image:
+    linear-gradient(45deg,transparent 50%,var(--muted) 50%),
+    linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;
+  background-size:4px 4px;
+  background-repeat:no-repeat;
 }
 .ps .season-images{
   position:absolute;
@@ -1964,6 +1974,9 @@ export default function Playscape({
   }
   .ps .finder-actions .primary{
     min-width:0;
+  }
+  .ps .finder-actions .randomize-button{
+    min-width:104px !important;
   }
   .ps .season-description{
     display:block;
