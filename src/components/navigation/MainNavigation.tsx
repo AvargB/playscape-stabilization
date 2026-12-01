@@ -70,12 +70,7 @@ export function MainNavigation({
     onSearchSubmit,
 }: MainNavigationProps) {
     const isPrimaryCurrent = (destination: NavigationDestination) =>
-        destination === currentView ||
-        (destination === "Community" &&
-            ["Community", "Gaming Circles", "The Web"].includes(currentView)) ||
-        (destination === "Gaming Circles" && currentView === "Gaming Circles") ||
-        (destination === "The Web" && currentView === "The Web") ||
-        (destination === "Browse" && ["Browse", "Compare"].includes(currentView))
+        destination === currentView
 
     return (
         <>
@@ -92,23 +87,6 @@ export function MainNavigation({
                     className="brand"
                     ariaLabel="Playscape home"
                 />
-                <nav className="navlinks" aria-label="Main navigation">
-                    {PRIMARY_NAVIGATION.map((destination) => (
-                        <NavigationItem
-                            key={destination}
-                            destination={destination}
-                            active={isPrimaryCurrent(destination)}
-                            badgeCount={
-                                destination === "Wishlist"
-                                    ? wishlistCount
-                                    : destination === "Compare"
-                                        ? compareCount
-                                        : undefined
-                            }
-                            onNavigate={onNavigate}
-                        />
-                    ))}
-                </nav>
                 <div className="navtools">
                     <button
                         type="button"
@@ -129,18 +107,6 @@ export function MainNavigation({
                             size={16}
                         />
                     </button>
-                    <label className="search" style={{ flexDirection: "row" }}>
-                        <Icon name="search" size={15} />
-                        <input
-                            aria-label="Search games"
-                            placeholder="Search games"
-                            value={query}
-                            onChange={(event) => onQueryChange(event.target.value)}
-                            onKeyDown={(event) => {
-                                if (event.key === "Enter") onSearchSubmit()
-                            }}
-                        />
-                    </label>
                     <button
                         type="button"
                         className="compare-shortcut"
@@ -190,6 +156,37 @@ export function MainNavigation({
                     </button>
                 </div>
             </header>
+            <div className="nav-search-row">
+                <nav className="navlinks" aria-label="Main navigation">
+                    {PRIMARY_NAVIGATION.map((destination) => (
+                        <NavigationItem
+                            key={destination}
+                            destination={destination}
+                            active={isPrimaryCurrent(destination)}
+                            badgeCount={
+                                destination === "Wishlist"
+                                    ? wishlistCount
+                                    : destination === "Compare"
+                                        ? compareCount
+                                        : undefined
+                            }
+                            onNavigate={onNavigate}
+                        />
+                    ))}
+                </nav>
+                <label className="search">
+                    <Icon name="search" size={15} />
+                    <input
+                        aria-label="Search games"
+                        placeholder="Search games"
+                        value={query}
+                        onChange={(event) => onQueryChange(event.target.value)}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter") onSearchSubmit()
+                        }}
+                    />
+                </label>
+            </div>
             {menuOpen && (
                 <nav className="mobile-links" aria-label="Mobile navigation">
                     {MOBILE_NAVIGATION.map((destination) => (

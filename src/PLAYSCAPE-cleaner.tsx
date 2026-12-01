@@ -2369,6 +2369,112 @@ export default function Playscape({
     .ps .browse-controls .finder-foot { align-items:flex-start; flex-direction:column; }
     .ps .browse-controls .finder-foot-actions { margin-left:0; }
   }
+  .ps .nav {
+    position:static;
+    display:grid;
+    grid-template-columns:minmax(155px,185px) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(12px,1.4vw,20px);
+    height:auto;
+    min-height:80px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ps .nav > .brand {
+    align-self:center;
+  }
+  .ps .nav-search-row {
+    position:sticky;
+    top:0;
+    z-index:69;
+    display:flex;
+    align-items:center;
+    gap:clamp(16px,2vw,28px);
+    min-height:52px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);
+  }
+  .ps .nav-search-row .search {
+    display:flex;
+    flex:0 1 auto;
+    flex-direction:row;
+    width:min(266px,100%);
+    margin-left:auto;
+    min-height:36px;
+    padding:7px 10px;
+  }
+  .ps .navlinks {
+    display:flex;
+    flex:0.8 1 auto;
+    align-self:stretch;
+    align-items:stretch;
+    justify-content:space-between;
+    gap:clamp(16px,1.8vw,26px);
+    min-width:0;
+  }
+  .ps .navlinks .current::after {
+    bottom:-8px;
+  }
+  .ps .navlinks button {
+    display:flex;
+    align-items:center;
+    font-size:12px;
+  }
+  .ps .navtools {
+    margin-left:0;
+    gap:10px;
+    justify-content:flex-end;
+  }
+  @media(max-width:1050px) {
+    .ps .nav { grid-template-columns:minmax(0,1fr) auto; }
+    .ps .navlinks { display:none; }
+    .ps .navtools { margin-left:0; }
+    .ps .mobile-menu { display:grid; place-items:center; }
+  }
+  @media(max-width:700px) {
+    .ps .nav { min-height:68px; gap:10px; }
+    .ps .nav-search-row .search {
+      width:100%;
+      max-width:none;
+      min-height:40px;
+      padding:7px 10px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:var(--surface);
+    }
+    .ps .nav-search-row .search input {
+      position:static;
+      width:100%;
+      opacity:1;
+    }
+    .ps .nav-search-row .search:focus-within {
+      position:static;
+      left:auto;
+      right:auto;
+      z-index:auto;
+    }
+    .ps .navtools { gap:6px; }
+    .ps .compare-shortcut-label { display:none; }
+    .ps .mobile-links {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      padding:14px 0;
+    }
+  }
+  @media(max-width:480px) {
+    .ps .nav { min-height:64px; column-gap:5px; }
+    .ps .navtools { gap:4px; }
+    .ps .nav-theme { width:30px; height:30px; }
+    .ps .compare-shortcut { gap:3px; min-height:30px; padding:0 4px; }
+    .ps .compare-shortcut svg { width:14px; height:14px; }
+    .ps .compare-shortcut-count { min-width:27px; padding:4px 3px; font-size:9px; }
+    .ps .cart-button { width:30px; height:30px; }
+    .ps .avatar { width:30px; height:30px; }
+    .ps .mobile-menu { padding:2px; }
+  }
   `}</style>
                 <AppLayout
                     currentView={view}

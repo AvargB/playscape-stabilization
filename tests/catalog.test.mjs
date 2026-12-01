@@ -39,6 +39,66 @@ test('Community and Store destinations are available directly in the top navigat
   assert.match(storeHtml, /aria-label="Main navigation"/)
   assert.match(storeHtml, /aria-current="page">Compare/)
   assert.match(storeHtml, />Store/)
+  assert.doesNotMatch(storeHtml, /aria-current="page">Store/)
+})
+
+test('only the current page is highlighted in the main navigation', () => {
+  const props = {
+    atmosphere: 'Autumn',
+    wishlistCount: 0,
+    menuOpen: false,
+    query: '',
+    onNavigate() {},
+    onToggleMenu() {},
+    onQueryChange() {},
+    onSearchSubmit() {},
+  }
+  const destinations = [
+    ['Browse', 'Store'],
+    ['Compare', 'Compare'],
+    ['Community', 'Community'],
+    ['Gaming Circles', 'Gaming Circles'],
+    ['The Web', 'The Web'],
+  ]
+
+  for (const [currentView, expectedLabel] of destinations) {
+    const html = renderToStaticMarkup(
+      React.createElement(MainNavigation, { ...props, currentView }),
+    )
+    const mainNavigation = html.match(
+      /<nav class="navlinks" aria-label="Main navigation">([\s\S]*?)<\/nav>/,
+    )?.[1]
+    assert.ok(mainNavigation)
+    const activeLabels = Array.from(
+      mainNavigation.matchAll(/<button[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/button>/g),
+      (match) => match[1].replace(/<[^>]+>/g, '').trim(),
+    )
+    assert.deepEqual(activeLabels, [expectedLabel], `${currentView} should be the only active page`)
+  }
+})
+
+test('search has its own row beneath the main navigation', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(MainNavigation, {
+      atmosphere: 'Autumn',
+      currentView: 'Discover',
+      wishlistCount: 0,
+      menuOpen: false,
+      query: '',
+      onNavigate() {},
+      onToggleMenu() {},
+      onQueryChange() {},
+      onSearchSubmit() {},
+    }),
+  )
+  const searchRow = html.match(
+    /<div class="nav-search-row">([\s\S]*?)<\/div>/,
+  )?.[1]
+
+  assert.ok(searchRow)
+  assert.ok(html.indexOf('</header>') < html.indexOf('<div class="nav-search-row">'))
+  assert.match(searchRow, /class="search"/)
+  assert.match(searchRow, /aria-label="Search games"/)
 })
 
 test('current player profile uses the Sarah Chen identity while preserving the canonical ID', () => {
