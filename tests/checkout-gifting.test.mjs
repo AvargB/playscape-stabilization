@@ -164,6 +164,34 @@ test('game details expose contextual personal and gift checkout entry points', (
     assert.match(html, /Checkout is simulated; no purchase is made/)
 })
 
+test('game details fit all four comparison games into the snapshot grid', () => {
+    const html = renderToStaticMarkup(
+        React.createElement(GameDetails, {
+            games: gameCatalog,
+            saved: [],
+            toggle() {},
+            openGame() {},
+            go() {},
+            setDialog() {},
+            activity: [],
+            compareIds: gameCatalog.slice(0, 4).map((game) => game.id),
+            toggleCompare() {},
+            detail: STARDEW,
+            setDetail() {},
+            reviews: [],
+            onSubmitReview() {
+                return { ok: false, errors: [] }
+            },
+        }),
+    )
+
+    assert.match(html, /Comparison snapshot/)
+    assert.match(
+        html,
+        /grid-template-columns:minmax\(0,\s*0\.8fr\) repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
+    )
+})
+
 test('shared cards, Compare, and Profile keep checkout entry points contextual', () => {
     const app = readFileSync(path.join(srcRoot, 'PLAYSCAPE-cleaner.tsx'), 'utf8')
     const summary = readFileSync(

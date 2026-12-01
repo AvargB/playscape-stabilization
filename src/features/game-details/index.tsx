@@ -407,7 +407,7 @@ export default function GameDetails({
                             <div
                                 style={{
                                     display: "grid",
-                                    gridTemplateColumns: `110px repeat(${Math.min(compareGames.length, 3)}, minmax(0, 1fr))`,
+                                    gridTemplateColumns: `minmax(0, 0.8fr) repeat(${compareGames.length}, minmax(0, 1fr))`,
                                     gap: "8px 10px",
                                     marginTop: 12,
                                     fontSize: 11,
@@ -421,9 +421,9 @@ export default function GameDetails({
                                     ["Difficulty", ...compareGames.map((game) => game.difficulty)],
                                 ].map(([label, ...values]) => (
                                     <React.Fragment key={label as string}>
-                                        <span style={{ color: "var(--muted)", fontWeight: 600 }}>{label as string}</span>
+                                        <span style={{ minWidth: 0, color: "var(--muted)", fontWeight: 600 }}>{label as string}</span>
                                         {values.map((value, index) => (
-                                            <span key={`${label}-${index}`}>
+                                            <span key={`${label}-${index}`} style={{ minWidth: 0 }}>
                                                 {value as string}
                                             </span>
                                         ))}
