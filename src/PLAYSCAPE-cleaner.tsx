@@ -2429,6 +2429,16 @@ export default function Playscape({
       z-index:auto;
     }
     .ps .navtools { gap:6px; }
+    .ps .navtools > :is(.nav-theme, .cart-button, .avatar, .mobile-menu) {
+      display:grid;
+      place-items:center;
+      width:32px;
+      height:32px;
+      padding:0;
+      flex:0 0 32px;
+    }
+    .ps .navtools > .avatar { line-height:1; text-align:center; }
+    .ps .compare-shortcut { align-items:center; }
     .ps .compare-shortcut-label { display:none; }
     .ps .mobile-links {
       display:grid;
@@ -2440,13 +2450,14 @@ export default function Playscape({
   @media(max-width:480px) {
     .ps .nav { min-height:64px; column-gap:5px; }
     .ps .navtools { gap:4px; }
-    .ps .nav-theme { width:30px; height:30px; }
+    .ps .navtools > :is(.nav-theme, .cart-button, .avatar, .mobile-menu) {
+      width:30px;
+      height:30px;
+      flex-basis:30px;
+    }
     .ps .compare-shortcut { gap:3px; min-height:30px; padding:0 4px; }
     .ps .compare-shortcut svg { width:14px; height:14px; }
     .ps .compare-shortcut-count { min-width:27px; padding:4px 3px; font-size:9px; }
-    .ps .cart-button { width:30px; height:30px; }
-    .ps .avatar { width:30px; height:30px; }
-    .ps .mobile-menu { padding:2px; }
   }
   .ps .games { grid-auto-rows:1fr; }
   .ps .game { display:flex; flex-direction:column; }
